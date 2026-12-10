@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1262 1380" width="1262" height="1380" role="img" aria-labelledby="title desc">
+  <title id="title">How results reach the site</title>
+  <desc id="desc">The harness writes a results tree, domain&lt;n&gt;/results/d&lt;n&gt;/&lt;run-id&gt;/, whose index.json names the runs and holds the latest alias. deploy/publish.sh copies each run directory into the results volume through oc exec, tar streams in 64 MB pieces, each run's own index.json last and the domain's index.json after every run, and prunes by KEEP, never the runs keep.txt names. In the OpenShift namespace cwa-benchmark the volume is a PersistentVolumeClaim mounted at /data/results with one directory per domain; the benchmark-ui pod runs nginx on port 8080, serving /results/ from the volume, the built app with a fallback to index.html, /config.json and /healthz, and the Route terminates TLS for benchmark.contextwindowarchitecture.io with a certificate from Let's Encrypt through cert-manager. The browser reads /config.json, then the results root's index.json per domain, caches a run's files for the session and passes every document through the schema gate. Locally, dev/results-plugin.ts serves the same paths in vite dev and vite preview from the benchmark checkout or the vendored fixture runs. Results are never in the image and never committed to this repository; a run directory is served immutable with a one-year max-age, while index.json, /config.json and /index.html are served no-cache; a missing or malformed /config.json is an error the app shows; the latest alias resolves through the index, never through a path or a symlink.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h1 { font-size: 24px; font-weight: 700; }
+    .h2 { font-size: 14px; font-weight: 650; }
+    .b { font-size: 12px; }
+    .s { font-size: 11px; }
+    .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .k { font-weight: 650; }
+    .badge-t { font-size: 11px; font-weight: 700; }
+    rect { stroke-width: 1.2; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .c { fill: #1f2328; }
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .frame { fill: #f6f8fa; stroke: #d0d7de; }
+    .rule { stroke: #d0d7de; stroke-width: 1; }
+    .user { fill: #f6f8fa; stroke: #6e7781; }
+    .gate { fill: #fff4e0; stroke: #c27c0e; }
+    .core { fill: #ecf2ff; stroke: #3b6fd8; }
+    .src { fill: #e6f6f4; stroke: #1f8f84; }
+    .out { fill: #f3ecff; stroke: #7a4fd6; }
+    .store { fill: #eaf7ec; stroke: #2e8b46; }
+    .deny { fill: #fdecec; stroke: #d1242f; }
+    .x { stroke: #d1242f; stroke-width: 2; }
+    .badge-gate { fill: #a3680c; }
+    .badge-core { fill: #3b6fd8; }
+    .badge-src { fill: #1c8278; }
+    .badge-out { fill: #7a4fd6; }
+    .badge-store { fill: #2c8543; }
+    .badge-t { fill: #ffffff; }
+    .flow { fill: none; stroke: #57606a; stroke-width: 1.8; }
+    .ah-flow { fill: #57606a; }
+    .ctl { fill: none; stroke: #6e7781; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ah-ctl { fill: #6e7781; }
+    .link { fill: none; stroke: #6e7781; stroke-width: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .c { fill: #e6edf3; }
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .frame { fill: #151b23; stroke: #30363d; }
+      .rule { stroke: #30363d; }
+      .user { fill: #161b22; stroke: #6e7681; }
+      .gate { fill: #2e2310; stroke: #e3a33b; }
+      .core { fill: #14213d; stroke: #6d9bff; }
+      .src { fill: #0f2a28; stroke: #3fb8a9; }
+      .out { fill: #251a40; stroke: #a888ff; }
+      .store { fill: #112a19; stroke: #4cc06a; }
+      .deny { fill: #3a1417; stroke: #ff6b6b; }
+      .x { stroke: #ff6b6b; }
+      .badge-gate { fill: #e3a33b; }
+      .badge-core { fill: #6d9bff; }
+      .badge-src { fill: #3fb8a9; }
+      .badge-out { fill: #a888ff; }
+      .badge-store { fill: #4cc06a; }
+      .badge-t { fill: #0d1117; }
+      .flow { stroke: #8b949e; }
+      .ah-flow { fill: #8b949e; }
+      .ctl { stroke: #768390; }
+      .ah-ctl { fill: #768390; }
+      .link { stroke: #768390; }
+    }
+  </style>
+  <defs>
+    <marker id="a-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-flow" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah-ctl" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="1261" height="1379" rx="16"/>
+
+  <text class="t h1" x="40" y="46">How results reach the site</text>
+  <text class="m b" x="40" y="68">A run is copied into the results volume; nginx serves it beside the built app; the browser reads the results root from /config.json; locally a Vite plugin serves the same paths.</text>
+
+  <text class="m lbl" x="40" y="90">Constraints</text>
+  <rect class="frame" x="40" y="98" width="1182" height="152" rx="12"/>
+  <text class="t b k" x="56" y="128">Results</text>
+  <text class="m b" x="190" y="128">never in the image and never committed to this repository; they reach the site only through the volume</text>
+  <line class="rule" x1="56" y1="142" x2="1206" y2="142"/>
+  <text class="t b k" x="56" y="160">Caching</text>
+  <text class="c s" x="190" y="160">/results/&lt;domain&gt;/&lt;run-id&gt;/… public, max-age one year, immutable · index.json, /config.json and /index.html no-cache</text>
+  <line class="rule" x1="56" y1="174" x2="1206" y2="174"/>
+  <text class="t b k" x="56" y="192">Configuration</text>
+  <text class="c s" x="190" y="192">/config.json = { "resultsRoot": "/results" }; a missing or malformed document is an error the app shows</text>
+  <line class="rule" x1="56" y1="206" x2="1206" y2="206"/>
+  <text class="t b k" x="56" y="224">Aliases</text>
+  <text class="m b" x="190" y="224">latest resolves through the domain's index.json, never through a path or a symlink</text>
+
+  <rect class="frame" x="24" y="554" width="492" height="448" rx="14"/>
+  <rect class="bg" x="160" y="544" width="311" height="20" rx="10"/>
+  <text class="m lbl" x="172" y="558">OpenShift · namespace cwa-benchmark</text>
+  <rect class="bg" x="40" y="706" width="460" height="144" rx="14"/>
+  <rect class="frame" x="230" y="696" width="254" height="20" rx="10"/>
+  <text class="m lbl" x="242" y="710">pod · the benchmark-ui image</text>
+
+  <rect class="frame" x="560" y="1028" width="678" height="144" rx="14"/>
+  <rect class="bg" x="580" y="1018" width="295" height="20" rx="10"/>
+  <text class="m lbl" x="592" y="1032">Local · pnpm dev and pnpm preview</text>
+
+  <rect class="src" x="40" y="282" width="460" height="94" rx="12"/>
+  <circle class="badge-src" cx="58" cy="302" r="10"/>
+  <text class="badge-t" x="58" y="306" text-anchor="middle">1</text>
+  <text class="t h2" x="74" y="307">the harness's results tree</text>
+  <line class="rule" x1="52" y1="322" x2="488" y2="322"/>
+  <text class="t b" x="52" y="344">../benchmark/domain&lt;n&gt;/results/d&lt;n&gt;/&lt;run-id&gt;/</text>
+  <text class="t b" x="52" y="362">index.json names the runs; latest is an alias in it</text>
+
+  <rect class="core" x="40" y="418" width="460" height="94" rx="12"/>
+  <circle class="badge-core" cx="58" cy="438" r="10"/>
+  <text class="badge-t" x="58" y="442" text-anchor="middle">2</text>
+  <text class="t h2" x="74" y="443">deploy/publish.sh &lt;root&gt; &lt;domain&gt; &lt;run-id&gt;…</text>
+  <line class="rule" x1="52" y1="458" x2="488" y2="458"/>
+  <text class="t b" x="52" y="480">copies each run directory, its own index.json last, then the</text>
+  <text class="t b" x="52" y="498">domain's index.json; prunes by KEEP, never the runs in keep.txt</text>
+
+  <rect class="store" x="40" y="570" width="460" height="94" rx="12"/>
+  <circle class="badge-store" cx="58" cy="590" r="10"/>
+  <text class="badge-t" x="58" y="594" text-anchor="middle">3</text>
+  <text class="t h2" x="74" y="595">the results volume</text>
+  <line class="rule" x1="52" y1="610" x2="488" y2="610"/>
+  <text class="t b" x="52" y="632">a PersistentVolumeClaim mounted at /data/results</text>
+  <text class="t b" x="52" y="650">one directory per domain: d1 · d2 · d5 · d6</text>
+
+  <rect class="gate" x="56" y="722" width="206" height="112" rx="12"/>
+  <circle class="badge-gate" cx="74" cy="742" r="10"/>
+  <text class="badge-t" x="74" y="746" text-anchor="middle">4</text>
+  <text class="t h2" x="90" y="747">nginx, port 8080</text>
+  <line class="rule" x1="68" y1="762" x2="250" y2="762"/>
+  <text class="t b" x="68" y="784">/results/ from the volume</text>
+  <text class="t b" x="68" y="802">/ falls back to index.html</text>
+  <text class="t b" x="68" y="820">/healthz, security headers</text>
+
+  <rect class="core" x="278" y="722" width="206" height="112" rx="12"/>
+  <circle class="badge-core" cx="296" cy="742" r="10"/>
+  <text class="badge-t" x="296" y="746" text-anchor="middle">5</text>
+  <text class="t h2" x="312" y="747">the built app</text>
+  <line class="rule" x1="290" y1="762" x2="472" y2="762"/>
+  <text class="t b" x="290" y="784">/index.html and /assets/</text>
+  <text class="t b" x="290" y="802">/config.json: resultsRoot</text>
+  <text class="t b" x="290" y="820">theme.js; no inline script</text>
+
+  <rect class="gate" x="40" y="892" width="460" height="94" rx="12"/>
+  <circle class="badge-gate" cx="58" cy="912" r="10"/>
+  <text class="badge-t" x="58" y="916" text-anchor="middle">6</text>
+  <text class="t h2" x="74" y="917">Route, edge TLS</text>
+  <line class="rule" x1="52" y1="932" x2="488" y2="932"/>
+  <text class="t b" x="52" y="954">benchmark.contextwindowarchitecture.io; HTTP redirected</text>
+  <text class="t b" x="52" y="972">certificate from Let's Encrypt through cert-manager</text>
+
+  <rect class="out" x="40" y="1044" width="460" height="112" rx="12"/>
+  <circle class="badge-out" cx="58" cy="1064" r="10"/>
+  <text class="badge-t" x="58" y="1068" text-anchor="middle">7</text>
+  <text class="t h2" x="74" y="1069">the browser</text>
+  <line class="rule" x1="52" y1="1084" x2="488" y2="1084"/>
+  <text class="t b" x="52" y="1106">reads /config.json, then &lt;resultsRoot&gt;/&lt;domain&gt;/index.json</text>
+  <text class="t b" x="52" y="1124">a run's files are cached for the session; the index refetches</text>
+  <text class="t b" x="52" y="1142">every document passes the schema gate before a page reads it</text>
+
+  <rect class="core" x="576" y="1044" width="646" height="112" rx="12"/>
+  <circle class="badge-core" cx="594" cy="1064" r="10"/>
+  <text class="badge-t" x="594" y="1068" text-anchor="middle">8</text>
+  <text class="t h2" x="610" y="1069">dev/results-plugin.ts, in vite dev and vite preview</text>
+  <line class="rule" x1="588" y1="1084" x2="1210" y2="1084"/>
+  <text class="t b" x="588" y="1106">/results/&lt;domain&gt;/ from ../benchmark/domain&lt;n&gt;/results/d&lt;n&gt; when it is there,</text>
+  <text class="t b" x="588" y="1124">else from vendor/cwa-bench/domain&lt;n&gt;/fixtures/runs; VITE_*_RESULTS_DIR overrides</text>
+  <text class="t b" x="588" y="1142">the same paths the browser reads, on localhost:5173</text>
+
+  <rect class="user" x="40" y="1198" width="180" height="64" rx="12"/>
+  <circle class="m" cx="64" cy="1222" r="7"/>
+  <path class="m" d="M52 1243 q12 -16 24 0 z"/>
+  <text class="t h2" x="86" y="1235">A reader</text>
+
+  <path class="flow" d="M120 376 V416" marker-end="url(#a-flow)"/>
+  <text class="m s" x="128" y="400">oc exec into the publisher; tar streams in 64 MB pieces</text>
+  <path class="flow" d="M120 512 V568" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M159 664 V720" marker-end="url(#a-flow)"/>
+  <text class="m s" x="167" y="696">root /data</text>
+  <path class="flow" d="M278 778 H264" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M159 834 V890" marker-end="url(#a-flow)"/>
+  <text class="m s" x="167" y="872">http, 8080</text>
+  <path class="flow" d="M159 986 V1042" marker-end="url(#a-flow)"/>
+  <text class="m s" x="167" y="1018">https</text>
+  <path class="flow" d="M130 1156 V1196" marker-end="url(#a-flow)"/>
+  <path class="ctl" d="M576 1100 H502" marker-end="url(#a-ctl)"/>
+
+  <line class="rule" x1="40" y1="1286" x2="1222" y2="1286"/>
+  <path class="flow" d="M40 1314 H76" marker-end="url(#a-flow)"/>
+  <text class="m s" x="86" y="1318">a copy or a request</text>
+  <path class="ctl" d="M220 1314 H256" marker-end="url(#a-ctl)"/>
+  <text class="m s" x="266" y="1318">local development only</text>
+  <rect class="src" x="420" y="1306" width="22" height="16" rx="4"/>
+  <text class="m s" x="450" y="1318">the benchmark's results</text>
+  <rect class="core" x="610" y="1306" width="22" height="16" rx="4"/>
+  <text class="m s" x="640" y="1318">this app and its scripts</text>
+  <rect class="store" x="790" y="1306" width="22" height="16" rx="4"/>
+  <text class="m s" x="820" y="1318">the volume</text>
+  <rect class="gate" x="900" y="1306" width="22" height="16" rx="4"/>
+  <text class="m s" x="930" y="1318">the server and the Route</text>
+  <rect class="out" x="40" y="1334" width="22" height="16" rx="4"/>
+  <text class="m s" x="70" y="1346">the browser</text>
+  <rect class="user" x="170" y="1334" width="22" height="16" rx="4"/>
+  <text class="m s" x="200" y="1346">a person</text>
+</svg>

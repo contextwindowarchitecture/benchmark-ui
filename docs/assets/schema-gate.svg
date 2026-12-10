@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1262 982" width="1262" height="982" role="img" aria-labelledby="title desc">
+  <title id="title">The schema gate over every document</title>
+  <desc id="desc">A document, or one row of a JSONL file, is fetched by the ResultsSource and parsed as JSON; a row that is not JSON is reported with its line number. Three checks follow. Does $schema parse as cwa-bench-&lt;domain&gt;/&lt;kind&gt;/v&lt;n&gt;? If not, the page shows the unsupported-schema state. Are the kind and major version known to this build? If not, the same state, naming the schema string. Does the document validate against the validator generated from the vendored schema (draft 2020-12, allErrors, strict, with the date-time and uri formats)? If not, the page shows the invalid state with the errors by path, and for a row file each bad row with its line number while the valid rows are kept. Otherwise the page reads a typed document through selectors. The other states come from the source: loading, failed, pruned (a run the index names answers 404), not in this run (a file answers 404) and empty (a valid zero). The validators are generated at build time by Ajv's standalone code, so no schema compiles in the browser and the policy carries no unsafe-eval; a field the schema does not promise is never read, and an untyped block takes its words from src/content/; Domain 1's validators ship in the main chunk and Domain 2's, 5's and 6's load on first use.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h1 { font-size: 24px; font-weight: 700; }
+    .h2 { font-size: 14px; font-weight: 650; }
+    .b { font-size: 12px; }
+    .s { font-size: 11px; }
+    .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .k { font-weight: 650; }
+    .badge-t { font-size: 11px; font-weight: 700; }
+    rect { stroke-width: 1.2; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .c { fill: #1f2328; }
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .frame { fill: #f6f8fa; stroke: #d0d7de; }
+    .rule { stroke: #d0d7de; stroke-width: 1; }
+    .user { fill: #f6f8fa; stroke: #6e7781; }
+    .gate { fill: #fff4e0; stroke: #c27c0e; }
+    .core { fill: #ecf2ff; stroke: #3b6fd8; }
+    .src { fill: #e6f6f4; stroke: #1f8f84; }
+    .out { fill: #f3ecff; stroke: #7a4fd6; }
+    .store { fill: #eaf7ec; stroke: #2e8b46; }
+    .deny { fill: #fdecec; stroke: #d1242f; }
+    .x { stroke: #d1242f; stroke-width: 2; }
+    .badge-gate { fill: #a3680c; }
+    .badge-core { fill: #3b6fd8; }
+    .badge-src { fill: #1c8278; }
+    .badge-out { fill: #7a4fd6; }
+    .badge-store { fill: #2c8543; }
+    .badge-t { fill: #ffffff; }
+    .flow { fill: none; stroke: #57606a; stroke-width: 1.8; }
+    .ah-flow { fill: #57606a; }
+    .ctl { fill: none; stroke: #6e7781; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ah-ctl { fill: #6e7781; }
+    .link { fill: none; stroke: #6e7781; stroke-width: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .c { fill: #e6edf3; }
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .frame { fill: #151b23; stroke: #30363d; }
+      .rule { stroke: #30363d; }
+      .user { fill: #161b22; stroke: #6e7681; }
+      .gate { fill: #2e2310; stroke: #e3a33b; }
+      .core { fill: #14213d; stroke: #6d9bff; }
+      .src { fill: #0f2a28; stroke: #3fb8a9; }
+      .out { fill: #251a40; stroke: #a888ff; }
+      .store { fill: #112a19; stroke: #4cc06a; }
+      .deny { fill: #3a1417; stroke: #ff6b6b; }
+      .x { stroke: #ff6b6b; }
+      .badge-gate { fill: #e3a33b; }
+      .badge-core { fill: #6d9bff; }
+      .badge-src { fill: #3fb8a9; }
+      .badge-out { fill: #a888ff; }
+      .badge-store { fill: #4cc06a; }
+      .badge-t { fill: #0d1117; }
+      .flow { stroke: #8b949e; }
+      .ah-flow { fill: #8b949e; }
+      .ctl { stroke: #768390; }
+      .ah-ctl { fill: #768390; }
+      .link { stroke: #768390; }
+    }
+  </style>
+  <defs>
+    <marker id="a-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-flow" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah-ctl" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="1261" height="981" rx="16"/>
+
+  <text class="t h1" x="40" y="46">The schema gate over every document</text>
+  <text class="m b" x="40" y="68">A document is read only when its $schema names a kind and major version this build knows and it validates against the generated validator; anything else is a page state.</text>
+
+  <text class="m lbl" x="40" y="90">Constraints</text>
+  <rect class="frame" x="40" y="98" width="1182" height="152" rx="12"/>
+  <text class="t b k" x="56" y="128">The gate</text>
+  <text class="c s" x="160" y="128">$schema = cwa-bench-&lt;domain&gt;/&lt;kind&gt;/v&lt;n&gt;, parsed by src/data/validate.ts</text>
+  <line class="rule" x1="56" y1="142" x2="1206" y2="142"/>
+  <text class="t b k" x="56" y="160">Validators</text>
+  <text class="m b" x="160" y="160">generated at build time by Ajv's standalone code; no schema compiles in the browser, so the policy carries no unsafe-eval</text>
+  <line class="rule" x1="56" y1="174" x2="1206" y2="174"/>
+  <text class="t b k" x="56" y="192">Fields</text>
+  <text class="m b" x="160" y="192">a field the schema does not promise is never read; an untyped block takes its words from src/content/</text>
+  <line class="rule" x1="56" y1="206" x2="1206" y2="206"/>
+  <text class="t b k" x="56" y="224">Loading</text>
+  <text class="m b" x="160" y="224">Domain 1's validators ship in the main chunk; Domain 2's, 5's and 6's load on first use, so Domain 1's pages never carry them</text>
+
+  <rect class="src" x="40" y="292" width="520" height="94" rx="12"/>
+  <circle class="badge-src" cx="58" cy="312" r="10"/>
+  <text class="badge-t" x="58" y="316" text-anchor="middle">1</text>
+  <text class="t h2" x="74" y="317">a document, or one row of a JSONL file</text>
+  <line class="rule" x1="52" y1="332" x2="548" y2="332"/>
+  <text class="t b" x="52" y="354">fetched by the ResultsSource and parsed as JSON</text>
+  <text class="t b" x="52" y="372">a row that is not JSON is reported with its line number</text>
+
+  <rect class="gate" x="40" y="428" width="520" height="76" rx="12"/>
+  <circle class="badge-gate" cx="58" cy="448" r="10"/>
+  <text class="badge-t" x="58" y="452" text-anchor="middle">2</text>
+  <text class="t h2" x="74" y="453">does $schema parse as cwa-bench-&lt;domain&gt;/&lt;kind&gt;/v&lt;n&gt;?</text>
+  <line class="rule" x1="52" y1="468" x2="548" y2="468"/>
+  <text class="t b" x="52" y="490">a string in that form; anything else is not a document this viewer reads</text>
+
+  <rect class="out" x="640" y="428" width="582" height="194" rx="12"/>
+  <circle class="badge-out" cx="658" cy="448" r="10"/>
+  <text class="badge-t" x="658" y="452" text-anchor="middle">3</text>
+  <text class="t h2" x="674" y="453">state: unsupported schema</text>
+  <line class="rule" x1="652" y1="468" x2="1210" y2="468"/>
+  <text class="t b" x="652" y="490">“this viewer does not read &lt;schema&gt;”, naming the schema string</text>
+  <text class="t b" x="652" y="508">a kind or major version this build does not know, or no $schema at all</text>
+  <text class="t b" x="652" y="526">the fields are never guessed at</text>
+
+  <rect class="gate" x="40" y="546" width="520" height="76" rx="12"/>
+  <circle class="badge-gate" cx="58" cy="566" r="10"/>
+  <text class="badge-t" x="58" y="570" text-anchor="middle">4</text>
+  <text class="t h2" x="74" y="571">are the kind and major version known to this build?</text>
+  <line class="rule" x1="52" y1="586" x2="548" y2="586"/>
+  <text class="t b" x="52" y="608">the kinds the generated barrel maps, each at its major version</text>
+
+  <rect class="gate" x="40" y="664" width="520" height="76" rx="12"/>
+  <circle class="badge-gate" cx="58" cy="684" r="10"/>
+  <text class="badge-t" x="58" y="688" text-anchor="middle">5</text>
+  <text class="t h2" x="74" y="689">does it validate against the generated validator?</text>
+  <line class="rule" x1="52" y1="704" x2="548" y2="704"/>
+  <text class="t b" x="52" y="726">draft 2020-12, allErrors, strict, with the date-time and uri formats</text>
+
+  <rect class="out" x="640" y="664" width="582" height="94" rx="12"/>
+  <circle class="badge-out" cx="658" cy="684" r="10"/>
+  <text class="badge-t" x="658" y="688" text-anchor="middle">6</text>
+  <text class="t h2" x="674" y="689">state: invalid</text>
+  <line class="rule" x1="652" y1="704" x2="1210" y2="704"/>
+  <text class="t b" x="652" y="726">the validation errors, by path</text>
+  <text class="t b" x="652" y="744">for a row file: each bad row with its line number, the valid rows kept</text>
+
+  <rect class="out" x="40" y="782" width="520" height="94" rx="12"/>
+  <circle class="badge-out" cx="58" cy="802" r="10"/>
+  <text class="badge-t" x="58" y="806" text-anchor="middle">7</text>
+  <text class="t h2" x="74" y="807">a typed document</text>
+  <line class="rule" x1="52" y1="822" x2="548" y2="822"/>
+  <text class="t b" x="52" y="844">DocumentByKind&lt;kind&gt;, read by selectors and shown by the page</text>
+  <text class="t b" x="52" y="862">for a row file: the valid rows, with each bad row listed by its line</text>
+
+  <rect class="out" x="640" y="782" width="582" height="94" rx="12"/>
+  <circle class="badge-out" cx="658" cy="802" r="10"/>
+  <text class="badge-t" x="658" y="806" text-anchor="middle">8</text>
+  <text class="t h2" x="674" y="807">the other states, from the source</text>
+  <line class="rule" x1="652" y1="822" x2="1210" y2="822"/>
+  <text class="t b" x="652" y="844">loading · failed · pruned (a run the index names answers 404) ·</text>
+  <text class="t b" x="652" y="862">not in this run (a file answers 404) · empty (a valid zero)</text>
+
+  <path class="flow" d="M300 386 V426" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M300 504 V544" marker-end="url(#a-flow)"/>
+  <text class="m s" x="308" y="528">yes</text>
+  <path class="flow" d="M300 622 V662" marker-end="url(#a-flow)"/>
+  <text class="m s" x="308" y="646">yes</text>
+  <path class="flow" d="M300 740 V780" marker-end="url(#a-flow)"/>
+  <text class="m s" x="308" y="764">yes</text>
+  <path class="flow" d="M560 466 H638" marker-end="url(#a-flow)"/>
+  <text class="m s" x="590" y="460">no</text>
+  <path class="flow" d="M560 584 H638" marker-end="url(#a-flow)"/>
+  <text class="m s" x="590" y="578">no</text>
+  <path class="flow" d="M560 702 H638" marker-end="url(#a-flow)"/>
+  <text class="m s" x="590" y="696">no</text>
+
+  <line class="rule" x1="40" y1="916" x2="1222" y2="916"/>
+  <path class="flow" d="M40 944 H76" marker-end="url(#a-flow)"/>
+  <text class="m s" x="86" y="948">the path of a document</text>
+  <rect class="src" x="260" y="936" width="22" height="16" rx="4"/>
+  <text class="m s" x="290" y="948">the source</text>
+  <rect class="gate" x="400" y="936" width="22" height="16" rx="4"/>
+  <text class="m s" x="430" y="948">a check</text>
+  <rect class="out" x="520" y="936" width="22" height="16" rx="4"/>
+  <text class="m s" x="550" y="948">what the page shows</text>
+</svg>

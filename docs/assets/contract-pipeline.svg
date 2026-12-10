@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1262 1300" width="1262" height="1300" role="img" aria-labelledby="title desc">
+  <title id="title">How the benchmark's contract reaches the pages</title>
+  <desc id="desc">The benchmark checkout beside this repository holds each domain's JSON Schemas (29 of Domain 1, 27 of Domain 2, 28 of Domain 5, 30 of Domain 6), its fixture runs and its write-ups. pnpm vendor copies them into vendor/cwa-bench/ at the pinned commit; the lock vendor/cwa-bench.lock.json holds the commit and a SHA-256 per file, and pnpm vendor:check fails on drift. pnpm generate:types generates the types and the Ajv standalone validators from the vendored schemas into src/data/schema/generated/, which is checked in. In the data layer, source.ts fetches files, validate.ts gates on $schema and validates with the generated validators, queries.ts caches a run's files for the session, and rows.worker.ts parses large row files off the main thread. The pages read typed documents and account for every state. The vendored write-ups are re-read into src/content/ when the pin moves, and the tests open the vendored fixture runs. Vendored and generated files are never edited by hand.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h1 { font-size: 24px; font-weight: 700; }
+    .h2 { font-size: 14px; font-weight: 650; }
+    .b { font-size: 12px; }
+    .s { font-size: 11px; }
+    .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .k { font-weight: 650; }
+    .badge-t { font-size: 11px; font-weight: 700; }
+    rect { stroke-width: 1.2; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .c { fill: #1f2328; }
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .frame { fill: #f6f8fa; stroke: #d0d7de; }
+    .rule { stroke: #d0d7de; stroke-width: 1; }
+    .user { fill: #f6f8fa; stroke: #6e7781; }
+    .gate { fill: #fff4e0; stroke: #c27c0e; }
+    .core { fill: #ecf2ff; stroke: #3b6fd8; }
+    .src { fill: #e6f6f4; stroke: #1f8f84; }
+    .out { fill: #f3ecff; stroke: #7a4fd6; }
+    .store { fill: #eaf7ec; stroke: #2e8b46; }
+    .deny { fill: #fdecec; stroke: #d1242f; }
+    .x { stroke: #d1242f; stroke-width: 2; }
+    .badge-gate { fill: #a3680c; }
+    .badge-core { fill: #3b6fd8; }
+    .badge-src { fill: #1c8278; }
+    .badge-out { fill: #7a4fd6; }
+    .badge-store { fill: #2c8543; }
+    .badge-t { fill: #ffffff; }
+    .flow { fill: none; stroke: #57606a; stroke-width: 1.8; }
+    .ah-flow { fill: #57606a; }
+    .ctl { fill: none; stroke: #6e7781; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ah-ctl { fill: #6e7781; }
+    .link { fill: none; stroke: #6e7781; stroke-width: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .c { fill: #e6edf3; }
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .frame { fill: #151b23; stroke: #30363d; }
+      .rule { stroke: #30363d; }
+      .user { fill: #161b22; stroke: #6e7681; }
+      .gate { fill: #2e2310; stroke: #e3a33b; }
+      .core { fill: #14213d; stroke: #6d9bff; }
+      .src { fill: #0f2a28; stroke: #3fb8a9; }
+      .out { fill: #251a40; stroke: #a888ff; }
+      .store { fill: #112a19; stroke: #4cc06a; }
+      .deny { fill: #3a1417; stroke: #ff6b6b; }
+      .x { stroke: #ff6b6b; }
+      .badge-gate { fill: #e3a33b; }
+      .badge-core { fill: #6d9bff; }
+      .badge-src { fill: #3fb8a9; }
+      .badge-out { fill: #a888ff; }
+      .badge-store { fill: #4cc06a; }
+      .badge-t { fill: #0d1117; }
+      .flow { stroke: #8b949e; }
+      .ah-flow { fill: #8b949e; }
+      .ctl { stroke: #768390; }
+      .ah-ctl { fill: #768390; }
+      .link { stroke: #768390; }
+    }
+  </style>
+  <defs>
+    <marker id="a-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-flow" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah-ctl" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="1261" height="1299" rx="16"/>
+
+  <text class="t h1" x="40" y="46">How the benchmark's contract reaches the pages</text>
+  <text class="m b" x="40" y="68">Schemas, fixtures and write-ups are copied at a pinned commit; types and validators are generated from the schemas; every document is validated before a page reads it.</text>
+
+  <text class="m lbl" x="40" y="90">Constraints</text>
+  <rect class="frame" x="40" y="98" width="1182" height="152" rx="12"/>
+  <text class="t b k" x="56" y="128">Pin</text>
+  <text class="c s" x="190" y="128">vendor/cwa-bench.lock.json holds the benchmark commit and a SHA-256 per copied file</text>
+  <line class="rule" x1="56" y1="142" x2="1206" y2="142"/>
+  <text class="t b k" x="56" y="160">Drift check</text>
+  <text class="c s" x="190" y="160">pnpm vendor:check ../benchmark fails on drift between the lock, the copy and the checkout; CI runs it</text>
+  <line class="rule" x1="56" y1="174" x2="1206" y2="174"/>
+  <text class="t b k" x="56" y="192">Generated files</text>
+  <text class="c s" x="190" y="192">src/data/schema/generated/ is checked in; CI fails when pnpm generate:types changes it</text>
+  <line class="rule" x1="56" y1="206" x2="1206" y2="206"/>
+  <text class="t b k" x="56" y="224">Vendored files</text>
+  <text class="m b" x="190" y="224">never edited by hand; re-vendor and move the pin in one commit with the regenerated types</text>
+
+  <rect class="frame" x="24" y="282" width="1214" height="126" rx="14"/>
+  <rect class="bg" x="40" y="272" width="467" height="20" rx="10"/>
+  <text class="m lbl" x="52" y="286">Benchmark checkout · ../benchmark at the pinned commit</text>
+
+  <rect class="frame" x="24" y="450" width="1214" height="126" rx="14"/>
+  <rect class="bg" x="320" y="440" width="462" height="20" rx="10"/>
+  <text class="m lbl" x="332" y="454">Vendored copy · vendor/cwa-bench/ at the pinned commit</text>
+
+  <rect class="frame" x="24" y="618" width="736" height="126" rx="14"/>
+  <rect class="bg" x="236" y="608" width="336" height="20" rx="10"/>
+  <text class="m lbl" x="248" y="622">Generated · src/data/schema/generated/</text>
+
+  <rect class="frame" x="24" y="786" width="736" height="246" rx="14"/>
+  <rect class="bg" x="40" y="776" width="204" height="20" rx="10"/>
+  <text class="m lbl" x="52" y="790">Data layer · src/data/</text>
+
+  <rect class="src" x="40" y="298" width="420" height="94" rx="12"/>
+  <circle class="badge-src" cx="58" cy="318" r="10"/>
+  <text class="badge-t" x="58" y="322" text-anchor="middle">1</text>
+  <text class="t h2" x="74" y="323">domain&lt;n&gt;/schemas/</text>
+  <line class="rule" x1="52" y1="338" x2="448" y2="338"/>
+  <text class="t b" x="52" y="360">one JSON Schema per document kind and major version</text>
+  <text class="t b" x="52" y="378">29 (Domain 1) · 27 (Domain 2) · 28 (Domain 5) · 30 (Domain 6)</text>
+
+  <rect class="src" x="780" y="298" width="210" height="94" rx="12"/>
+  <circle class="badge-src" cx="798" cy="318" r="10"/>
+  <text class="badge-t" x="798" y="322" text-anchor="middle">2</text>
+  <text class="t h2" x="814" y="323">docs/domain&lt;n&gt;.md</text>
+  <line class="rule" x1="792" y1="338" x2="978" y2="338"/>
+  <text class="t b" x="792" y="360">the write-up of each domain</text>
+  <text class="t b" x="792" y="378">and the viability document</text>
+
+  <rect class="src" x="1010" y="298" width="212" height="94" rx="12"/>
+  <circle class="badge-src" cx="1028" cy="318" r="10"/>
+  <text class="badge-t" x="1028" y="322" text-anchor="middle">3</text>
+  <text class="t h2" x="1044" y="323">fixture runs</text>
+  <line class="rule" x1="1022" y1="338" x2="1210" y2="338"/>
+  <text class="t b" x="1022" y="360">domain&lt;n&gt;/fixtures/runs</text>
+  <text class="t b" x="1022" y="378">3 of Domain 1, 1 of each other</text>
+
+  <rect class="store" x="40" y="466" width="420" height="94" rx="12"/>
+  <circle class="badge-store" cx="58" cy="486" r="10"/>
+  <text class="badge-t" x="58" y="490" text-anchor="middle">4</text>
+  <text class="t h2" x="74" y="491">vendor/cwa-bench/domain&lt;n&gt;/schemas/</text>
+  <line class="rule" x1="52" y1="506" x2="448" y2="506"/>
+  <text class="t b" x="52" y="528">the copy this build is generated from</text>
+  <text class="t b" x="52" y="546">hashed in the lock</text>
+
+  <rect class="store" x="780" y="466" width="210" height="94" rx="12"/>
+  <circle class="badge-store" cx="798" cy="486" r="10"/>
+  <text class="badge-t" x="798" y="490" text-anchor="middle">5</text>
+  <text class="t h2" x="814" y="491">vendor/cwa-bench/docs/</text>
+  <line class="rule" x1="792" y1="506" x2="978" y2="506"/>
+  <text class="t b" x="792" y="528">the write-ups and the viability</text>
+  <text class="t b" x="792" y="546">document, hashed in the lock</text>
+
+  <rect class="store" x="1010" y="466" width="212" height="94" rx="12"/>
+  <circle class="badge-store" cx="1028" cy="486" r="10"/>
+  <text class="badge-t" x="1028" y="490" text-anchor="middle">6</text>
+  <text class="t h2" x="1044" y="491">…/fixtures/runs</text>
+  <line class="rule" x1="1022" y1="506" x2="1210" y2="506"/>
+  <text class="t b" x="1022" y="528">the runs the tests open</text>
+  <text class="t b" x="1022" y="546">hashed in the lock</text>
+
+  <rect class="core" x="40" y="634" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="58" cy="654" r="10"/>
+  <text class="badge-t" x="58" y="658" text-anchor="middle">7</text>
+  <text class="t h2" x="74" y="659">types</text>
+  <line class="rule" x1="52" y1="674" x2="370" y2="674"/>
+  <text class="t b" x="52" y="696">json-schema-to-typescript, one module per kind</text>
+  <text class="t b" x="52" y="714">d2/, d5/, d6/ for the later domains</text>
+
+  <rect class="core" x="402" y="634" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="420" cy="654" r="10"/>
+  <text class="badge-t" x="420" y="658" text-anchor="middle">8</text>
+  <text class="t h2" x="436" y="659">validators</text>
+  <line class="rule" x1="414" y1="674" x2="732" y2="674"/>
+  <text class="t b" x="414" y="696">Ajv standalone code, compiled at build time</text>
+  <text class="t b" x="414" y="714">no schema compiles in the browser (CSP)</text>
+
+  <rect class="core" x="40" y="802" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="58" cy="822" r="10"/>
+  <text class="badge-t" x="58" y="826" text-anchor="middle">9</text>
+  <text class="t h2" x="74" y="827">source.ts</text>
+  <line class="rule" x1="52" y1="842" x2="370" y2="842"/>
+  <text class="t b" x="52" y="864">ResultsSource, one per domain,</text>
+  <text class="t b" x="52" y="882">one method per file kind; a 404 is a state</text>
+
+  <rect class="core" x="402" y="802" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="420" cy="822" r="10"/>
+  <text class="badge-t" x="420" y="826" text-anchor="middle">10</text>
+  <text class="t h2" x="436" y="827">validate.ts</text>
+  <line class="rule" x1="414" y1="842" x2="732" y2="842"/>
+  <text class="t b" x="414" y="864">gates on $schema; validates with the</text>
+  <text class="t b" x="414" y="882">generated validator; types the result</text>
+
+  <rect class="core" x="40" y="922" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="58" cy="942" r="10"/>
+  <text class="badge-t" x="58" y="946" text-anchor="middle">11</text>
+  <text class="t h2" x="74" y="947">queries.ts</text>
+  <line class="rule" x1="52" y1="962" x2="370" y2="962"/>
+  <text class="t b" x="52" y="984">TanStack Query; a run's files cached for</text>
+  <text class="t b" x="52" y="1002">the session; the runs index refetches</text>
+
+  <rect class="core" x="402" y="922" width="342" height="94" rx="12"/>
+  <circle class="badge-core" cx="420" cy="942" r="10"/>
+  <text class="badge-t" x="420" y="946" text-anchor="middle">12</text>
+  <text class="t h2" x="436" y="947">rows.worker.ts</text>
+  <line class="rule" x1="414" y1="962" x2="732" y2="962"/>
+  <text class="t b" x="414" y="984">a row file above 5,000 rows is parsed,</text>
+  <text class="t b" x="414" y="1002">validated and filtered off the main thread</text>
+
+  <rect class="out" x="40" y="1074" width="704" height="94" rx="12"/>
+  <circle class="badge-out" cx="58" cy="1094" r="10"/>
+  <text class="badge-t" x="58" y="1098" text-anchor="middle">13</text>
+  <text class="t h2" x="74" y="1099">pages · src/features/d1, d2, d5, d6 and shared</text>
+  <line class="rule" x1="52" y1="1114" x2="732" y2="1114"/>
+  <text class="t b" x="52" y="1136">selectors over typed documents; each page accounts for loading, failed,</text>
+  <text class="t b" x="52" y="1154">pruned, not in this run, unsupported schema, invalid and empty</text>
+
+  <rect class="out" x="780" y="1074" width="210" height="94" rx="12"/>
+  <circle class="badge-out" cx="798" cy="1094" r="10"/>
+  <text class="badge-t" x="798" y="1098" text-anchor="middle">14</text>
+  <text class="t h2" x="814" y="1099">src/content/</text>
+  <line class="rule" x1="792" y1="1114" x2="978" y2="1114"/>
+  <text class="t b" x="792" y="1136">the reviewed words, each file</text>
+  <text class="t b" x="792" y="1154">citing the pinned commit</text>
+
+  <rect class="gate" x="1010" y="1074" width="212" height="94" rx="12"/>
+  <circle class="badge-gate" cx="1028" cy="1094" r="10"/>
+  <text class="badge-t" x="1028" y="1098" text-anchor="middle">15</text>
+  <text class="t h2" x="1044" y="1099">tests</text>
+  <line class="rule" x1="1022" y1="1114" x2="1210" y2="1114"/>
+  <text class="t b" x="1022" y="1136">Vitest over the fixtures,</text>
+  <text class="t b" x="1022" y="1154">Playwright over vite preview</text>
+
+  <path class="flow" d="M250 392 V464" marker-end="url(#a-flow)"/>
+  <text class="m s" x="258" y="432">pnpm vendor ../benchmark</text>
+  <path class="flow" d="M885 392 V464" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M1116 392 V464" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M250 560 V596 H211 V632" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M250 560 V596 H600 V632" marker-end="url(#a-flow)"/>
+  <text class="m s" x="258" y="584">pnpm generate:types</text>
+
+  <path class="flow" d="M211 728 V764 H540 V800" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M573 728 V800" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M382 849 H400" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M573 896 V908 H211 V920" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M382 969 H400" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M211 1016 V1072" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M573 1016 V1072" marker-end="url(#a-flow)"/>
+  <path class="ctl" d="M885 560 V1072" marker-end="url(#a-ctl)"/>
+  <text class="m s" x="893" y="700">re-read when the pin moves</text>
+  <path class="ctl" d="M1116 560 V1072" marker-end="url(#a-ctl)"/>
+  <text class="m s" x="1108" y="820" text-anchor="end">the tests open them</text>
+  <path class="flow" d="M778 1121 H746" marker-end="url(#a-flow)"/>
+
+  <line class="rule" x1="40" y1="1206" x2="1222" y2="1206"/>
+  <path class="flow" d="M40 1234 H76" marker-end="url(#a-flow)"/>
+  <text class="m s" x="86" y="1238">a build step or a data path</text>
+  <path class="ctl" d="M276 1234 H312" marker-end="url(#a-ctl)"/>
+  <text class="m s" x="322" y="1238">used by the tests and the content</text>
+  <rect class="src" x="547" y="1226" width="22" height="16" rx="4"/>
+  <text class="m s" x="577" y="1238">the benchmark checkout</text>
+  <rect class="store" x="737" y="1226" width="22" height="16" rx="4"/>
+  <text class="m s" x="767" y="1238">the vendored copy</text>
+  <rect class="core" x="897" y="1226" width="22" height="16" rx="4"/>
+  <text class="m s" x="927" y="1238">this app's code</text>
+  <rect class="out" x="1046" y="1226" width="22" height="16" rx="4"/>
+  <text class="m s" x="1076" y="1238">what a reader sees</text>
+  <rect class="gate" x="40" y="1254" width="22" height="16" rx="4"/>
+  <text class="m s" x="70" y="1266">the tests</text>
+</svg>

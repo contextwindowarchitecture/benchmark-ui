@@ -1,0 +1,20 @@
+%% The gate: $schema = cwa-bench-<domain>/<kind>/v<n>, parsed by src/data/validate.ts
+%% Validators: generated at build time by Ajv's standalone code; no schema compiles in the browser, so the policy carries no unsafe-eval
+%% Fields: a field the schema does not promise is never read; an untyped block takes its words from src/content/
+%% Loading: Domain 1's validators ship in the main chunk; Domain 2's, 5's and 6's load on first use, so Domain 1's pages never carry them
+flowchart TB
+  doc["a document, or one row of a JSONL file<br/>fetched by the ResultsSource and parsed as JSON<br/>a row that is not JSON is reported with its line number"]
+  parse{"does $schema parse as cwa-bench-#lt;domain#gt;/#lt;kind#gt;/v#lt;n#gt;?<br/>a string in that form; anything else is not a document this viewer reads"}
+  known{"are the kind and major version known to this build?<br/>the kinds the generated barrel maps, each at its major version"}
+  valid{"does it validate against the generated validator?<br/>draft 2020-12, allErrors, strict, with the date-time and uri formats"}
+  typed["a typed document<br/>DocumentByKind#lt;kind#gt;, read by selectors and shown by the page<br/>for a row file: the valid rows, with each bad row listed by its line"]
+  unsupported["state: unsupported schema<br/>“this viewer does not read #lt;schema#gt;”, naming the schema string<br/>a kind or major version this build does not know, or no $schema at all<br/>the fields are never guessed at"]
+  invalid["state: invalid<br/>the validation errors, by path<br/>for a row file: each bad row with its line number, the valid rows kept"]
+  states["the other states, from the source<br/>loading · failed · pruned (a run the index names answers 404) ·<br/>not in this run (a file answers 404) · empty (a valid zero)"]
+  doc --> parse
+  parse -->|no| unsupported
+  parse -->|yes| known
+  known -->|no| unsupported
+  known -->|yes| valid
+  valid -->|no| invalid
+  valid -->|yes| typed

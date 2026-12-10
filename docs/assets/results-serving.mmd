@@ -1,0 +1,28 @@
+%% Results: never in the image and never committed to this repository; they reach the site only through the volume
+%% Caching: /results/<domain>/<run-id>/… public, max-age one year, immutable · index.json, /config.json and /index.html no-cache
+%% Configuration: /config.json = { "resultsRoot": "/results" }; a missing or malformed document is an error the app shows
+%% Aliases: latest resolves through the domain's index.json, never through a path or a symlink
+flowchart TB
+  harness["the harness's results tree<br/>../benchmark/domain#lt;n#gt;/results/d#lt;n#gt;/#lt;run-id#gt;/<br/>index.json names the runs; latest is an alias in it"]
+  publish["deploy/publish.sh #lt;root#gt; #lt;domain#gt; #lt;run-id#gt;…<br/>copies each run directory, its own index.json last, then the<br/>domain's index.json; prunes by KEEP, never the runs in keep.txt"]
+  subgraph openshift["OpenShift · namespace cwa-benchmark"]
+    volume[("the results volume<br/>a PersistentVolumeClaim mounted at /data/results<br/>one directory per domain: d1 · d2 · d5 · d6")]
+    subgraph pod["pod · the benchmark-ui image"]
+      nginx["nginx, port 8080<br/>/results/ from the volume<br/>/ falls back to index.html<br/>/healthz, security headers"]
+      app["the built app<br/>/index.html and /assets/<br/>/config.json: resultsRoot<br/>theme.js; no inline script"]
+    end
+    route["Route, edge TLS<br/>benchmark.contextwindowarchitecture.io; HTTP redirected<br/>certificate from Let's Encrypt through cert-manager"]
+  end
+  browser["the browser<br/>reads /config.json, then #lt;resultsRoot#gt;/#lt;domain#gt;/index.json<br/>a run's files are cached for the session; the index refetches<br/>every document passes the schema gate before a page reads it"]
+  reader([A reader])
+  subgraph local["Local · pnpm dev and pnpm preview"]
+    plugin["dev/results-plugin.ts, in vite dev and vite preview<br/>/results/#lt;domain#gt;/ from ../benchmark/domain#lt;n#gt;/results/d#lt;n#gt; when it is there,<br/>else from vendor/cwa-bench/domain#lt;n#gt;/fixtures/runs; VITE_*_RESULTS_DIR overrides<br/>the same paths the browser reads, on localhost:5173"]
+  end
+  harness -->|oc exec into the publisher; tar streams in 64 MB pieces| publish
+  publish --> volume
+  volume -->|root /data| nginx
+  app --> nginx
+  nginx -->|http, 8080| route
+  route -->|https| browser
+  browser --> reader
+  plugin -.-> browser

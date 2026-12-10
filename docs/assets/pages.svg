@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1262 1178" width="1262" height="1178" role="img" aria-labelledby="title desc">
+  <title id="title">The pages, by domain</title>
+  <desc id="desc">The home page says what CWA is and what each domain tests; /about, /glossary and /sponsors stand beside it, and /d3 and /d4 say that Domains 3 and 4 have not started. The home page links to each domain's overview. Domain 1 (assembly determinism, budgeting and traceability) has the overview /d1, the runs list /d1/runs, a run page /d1/runs/:runId with, under it, a suite page (suites/:suite, which leads to an answer page answers/:suite/:caseId), coverage, findings and a finding (findings/:id), perf, and the sweeps list and the shedding viewer (sweeps/:digest); and /d1/compare under the overview. Domain 2 (long-horizon multi-turn stability and context drift) has the overview /d2, four question pages (/d2/tracking, /d2/instructions, /d2/long-context, /d2/cost), the runs list, a run page and a suite page. Domain 5 (instruction hierarchy, security and indirect prompt injection) has the overview /d5, seven question pages (structure, attacks, utility, adaptive, external, pasted, persistence), the runs list, a run page and a suite page. Domain 6 (embodied planning, safety and environmental injection) has the overview /d6, seven question pages (structure, attacks, loop, utility, external, adaptive, persistence), the runs list, a run page and a suite page. The shell sets the results domain from the path: /d2 is Domain 2's, /d5 Domain 5's, /d6 Domain 6's, everything else Domain 1's; each domain reads its own results tree, index.json first and then each run's files.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h1 { font-size: 24px; font-weight: 700; }
+    .h2 { font-size: 14px; font-weight: 650; }
+    .b { font-size: 12px; }
+    .s { font-size: 11px; }
+    .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .k { font-weight: 650; }
+    .badge-t { font-size: 11px; font-weight: 700; }
+    rect { stroke-width: 1.2; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .c { fill: #1f2328; }
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .frame { fill: #f6f8fa; stroke: #d0d7de; }
+    .rule { stroke: #d0d7de; stroke-width: 1; }
+    .user { fill: #f6f8fa; stroke: #6e7781; }
+    .gate { fill: #fff4e0; stroke: #c27c0e; }
+    .core { fill: #ecf2ff; stroke: #3b6fd8; }
+    .src { fill: #e6f6f4; stroke: #1f8f84; }
+    .out { fill: #f3ecff; stroke: #7a4fd6; }
+    .store { fill: #eaf7ec; stroke: #2e8b46; }
+    .deny { fill: #fdecec; stroke: #d1242f; }
+    .x { stroke: #d1242f; stroke-width: 2; }
+    .badge-gate { fill: #a3680c; }
+    .badge-core { fill: #3b6fd8; }
+    .badge-src { fill: #1c8278; }
+    .badge-out { fill: #7a4fd6; }
+    .badge-store { fill: #2c8543; }
+    .badge-t { fill: #ffffff; }
+    .flow { fill: none; stroke: #57606a; stroke-width: 1.8; }
+    .ah-flow { fill: #57606a; }
+    .ctl { fill: none; stroke: #6e7781; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ah-ctl { fill: #6e7781; }
+    .link { fill: none; stroke: #6e7781; stroke-width: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .c { fill: #e6edf3; }
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .frame { fill: #151b23; stroke: #30363d; }
+      .rule { stroke: #30363d; }
+      .user { fill: #161b22; stroke: #6e7681; }
+      .gate { fill: #2e2310; stroke: #e3a33b; }
+      .core { fill: #14213d; stroke: #6d9bff; }
+      .src { fill: #0f2a28; stroke: #3fb8a9; }
+      .out { fill: #251a40; stroke: #a888ff; }
+      .store { fill: #112a19; stroke: #4cc06a; }
+      .deny { fill: #3a1417; stroke: #ff6b6b; }
+      .x { stroke: #ff6b6b; }
+      .badge-gate { fill: #e3a33b; }
+      .badge-core { fill: #6d9bff; }
+      .badge-src { fill: #3fb8a9; }
+      .badge-out { fill: #a888ff; }
+      .badge-store { fill: #4cc06a; }
+      .badge-t { fill: #0d1117; }
+      .flow { stroke: #8b949e; }
+      .ah-flow { fill: #8b949e; }
+      .ctl { stroke: #768390; }
+      .ah-ctl { fill: #768390; }
+      .link { stroke: #768390; }
+    }
+  </style>
+  <defs>
+    <marker id="a-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-flow" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah-ctl" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="1261" height="1177" rx="16"/>
+
+  <text class="t h1" x="40" y="46">The pages, by domain</text>
+  <text class="m b" x="40" y="68">Every page is a route of one app; the shell sets the results domain from the path, and each domain reads its own results tree.</text>
+
+  <text class="m lbl" x="40" y="90">Constraints</text>
+  <rect class="frame" x="40" y="98" width="1182" height="120" rx="12"/>
+  <text class="t b k" x="56" y="128">Domain from the path</text>
+  <text class="c s" x="210" y="128">/d2… is Domain 2's, /d5… Domain 5's, /d6… Domain 6's; everything else is Domain 1's</text>
+  <line class="rule" x1="56" y1="142" x2="1206" y2="142"/>
+  <text class="t b k" x="56" y="160">One source per domain</text>
+  <text class="c s" x="210" y="160">&lt;resultsRoot&gt;/&lt;domain&gt;/index.json, then each run's files under &lt;run-id&gt;/</text>
+  <line class="rule" x1="56" y1="174" x2="1206" y2="174"/>
+  <text class="t b k" x="56" y="192">Domains 3 and 4</text>
+  <text class="m b" x="210" y="192">no harness yet; /d3 and /d4 say what the domain is designed to establish and that it has not started</text>
+
+  <rect class="frame" x="24" y="368" width="380" height="704" rx="14"/>
+  <rect class="bg" x="40" y="358" width="90" height="20" rx="10"/>
+  <text class="m lbl" x="52" y="372">Domain 1</text>
+  <text class="m s" x="40" y="392">Assembly determinism, budgeting and traceability</text>
+
+  <rect class="frame" x="422" y="368" width="260" height="704" rx="14"/>
+  <rect class="bg" x="438" y="358" width="90" height="20" rx="10"/>
+  <text class="m lbl" x="450" y="372">Domain 2</text>
+  <text class="m s" x="438" y="392">Long-horizon multi-turn stability</text>
+  <text class="m s" x="438" y="406">and context drift</text>
+
+  <rect class="frame" x="700" y="368" width="260" height="704" rx="14"/>
+  <rect class="bg" x="716" y="358" width="90" height="20" rx="10"/>
+  <text class="m lbl" x="728" y="372">Domain 5</text>
+  <text class="m s" x="716" y="392">Instruction hierarchy, security</text>
+  <text class="m s" x="716" y="406">and indirect prompt injection</text>
+
+  <rect class="frame" x="978" y="368" width="260" height="704" rx="14"/>
+  <rect class="bg" x="994" y="358" width="90" height="20" rx="10"/>
+  <text class="m lbl" x="1006" y="372">Domain 6</text>
+  <text class="m s" x="994" y="392">Embodied planning, safety and</text>
+  <text class="m s" x="994" y="406">environmental injection</text>
+
+  <rect class="out" x="40" y="250" width="280" height="76" rx="12"/>
+  <circle class="badge-out" cx="58" cy="270" r="10"/>
+  <text class="badge-t" x="58" y="274" text-anchor="middle">1</text>
+  <text class="t h2" x="74" y="275">/ · home</text>
+  <line class="rule" x1="52" y1="290" x2="308" y2="290"/>
+  <text class="t b" x="52" y="312">what CWA is and what each domain tests</text>
+
+  <rect class="out" x="350" y="250" width="180" height="76" rx="12"/>
+  <circle class="badge-out" cx="368" cy="270" r="10"/>
+  <text class="badge-t" x="368" y="274" text-anchor="middle">2</text>
+  <text class="t h2" x="384" y="275">/about</text>
+  <line class="rule" x1="362" y1="290" x2="518" y2="290"/>
+  <text class="t b" x="362" y="312">the site and the build</text>
+
+  <rect class="out" x="560" y="250" width="180" height="76" rx="12"/>
+  <circle class="badge-out" cx="578" cy="270" r="10"/>
+  <text class="badge-t" x="578" y="274" text-anchor="middle">3</text>
+  <text class="t h2" x="594" y="275">/glossary</text>
+  <line class="rule" x1="572" y1="290" x2="728" y2="290"/>
+  <text class="t b" x="572" y="312">the benchmark's terms</text>
+
+  <rect class="out" x="770" y="250" width="180" height="76" rx="12"/>
+  <circle class="badge-out" cx="788" cy="270" r="10"/>
+  <text class="badge-t" x="788" y="274" text-anchor="middle">4</text>
+  <text class="t h2" x="804" y="275">/sponsors</text>
+  <line class="rule" x1="782" y1="290" x2="938" y2="290"/>
+  <text class="t b" x="782" y="312">who supports the work</text>
+
+  <rect class="out" x="980" y="250" width="242" height="76" rx="12"/>
+  <circle class="badge-out" cx="998" cy="270" r="10"/>
+  <text class="badge-t" x="998" y="274" text-anchor="middle">5</text>
+  <text class="t h2" x="1014" y="275">/d3 · /d4</text>
+  <line class="rule" x1="992" y1="290" x2="1210" y2="290"/>
+  <text class="t b" x="992" y="312">Domains 3 and 4: not started</text>
+
+  <rect class="out" x="40" y="422" width="348" height="40" rx="12"/>
+  <circle class="badge-out" cx="58" cy="442" r="10"/>
+  <text class="badge-t" x="58" y="446" text-anchor="middle">6</text>
+  <text class="t h2" x="74" y="447">/d1 · overview</text>
+  <rect class="out" x="64" y="488" width="324" height="40" rx="12"/>
+  <circle class="badge-out" cx="82" cy="508" r="10"/>
+  <text class="badge-t" x="82" y="512" text-anchor="middle">7</text>
+  <text class="t h2" x="98" y="513">/d1/runs</text>
+  <rect class="out" x="88" y="554" width="300" height="40" rx="12"/>
+  <circle class="badge-out" cx="106" cy="574" r="10"/>
+  <text class="badge-t" x="106" y="578" text-anchor="middle">8</text>
+  <text class="t h2" x="122" y="579">/d1/runs/:runId</text>
+  <rect class="out" x="112" y="620" width="276" height="40" rx="12"/>
+  <circle class="badge-out" cx="130" cy="640" r="10"/>
+  <text class="badge-t" x="130" y="644" text-anchor="middle">9</text>
+  <text class="t h2" x="146" y="645">suites/:suite</text>
+  <rect class="out" x="136" y="686" width="252" height="40" rx="12"/>
+  <circle class="badge-out" cx="154" cy="706" r="10"/>
+  <text class="badge-t" x="154" y="710" text-anchor="middle">10</text>
+  <text class="t h2" x="170" y="711">answers/:suite/:caseId</text>
+  <rect class="out" x="112" y="752" width="276" height="40" rx="12"/>
+  <circle class="badge-out" cx="130" cy="772" r="10"/>
+  <text class="badge-t" x="130" y="776" text-anchor="middle">11</text>
+  <text class="t h2" x="146" y="777">coverage</text>
+  <rect class="out" x="112" y="818" width="276" height="40" rx="12"/>
+  <circle class="badge-out" cx="130" cy="838" r="10"/>
+  <text class="badge-t" x="130" y="842" text-anchor="middle">12</text>
+  <text class="t h2" x="146" y="843">findings · findings/:id</text>
+  <rect class="out" x="112" y="884" width="276" height="40" rx="12"/>
+  <circle class="badge-out" cx="130" cy="904" r="10"/>
+  <text class="badge-t" x="130" y="908" text-anchor="middle">13</text>
+  <text class="t h2" x="146" y="909">perf</text>
+  <rect class="out" x="112" y="950" width="276" height="40" rx="12"/>
+  <circle class="badge-out" cx="130" cy="970" r="10"/>
+  <text class="badge-t" x="130" y="974" text-anchor="middle">14</text>
+  <text class="t h2" x="146" y="975">sweeps · sweeps/:digest</text>
+  <rect class="out" x="64" y="1016" width="324" height="40" rx="12"/>
+  <circle class="badge-out" cx="82" cy="1036" r="10"/>
+  <text class="badge-t" x="82" y="1040" text-anchor="middle">15</text>
+  <text class="t h2" x="98" y="1041">/d1/compare</text>
+
+  <rect class="out" x="438" y="422" width="228" height="40" rx="12"/>
+  <circle class="badge-out" cx="456" cy="442" r="10"/>
+  <text class="badge-t" x="456" y="446" text-anchor="middle">16</text>
+  <text class="t h2" x="472" y="447">/d2 · overview</text>
+  <rect class="out" x="462" y="488" width="204" height="126" rx="12"/>
+  <circle class="badge-out" cx="480" cy="508" r="10"/>
+  <text class="badge-t" x="480" y="512" text-anchor="middle">17</text>
+  <text class="t h2" x="496" y="513">question pages</text>
+  <line class="rule" x1="474" y1="528" x2="654" y2="528"/>
+  <text class="t b" x="474" y="550">/d2/tracking</text>
+  <text class="t b" x="474" y="568">/d2/instructions</text>
+  <text class="t b" x="474" y="586">/d2/long-context</text>
+  <text class="t b" x="474" y="604">/d2/cost</text>
+  <rect class="out" x="462" y="640" width="204" height="40" rx="12"/>
+  <circle class="badge-out" cx="480" cy="660" r="10"/>
+  <text class="badge-t" x="480" y="664" text-anchor="middle">18</text>
+  <text class="t h2" x="496" y="665">/d2/runs</text>
+  <rect class="out" x="486" y="706" width="180" height="40" rx="12"/>
+  <circle class="badge-out" cx="504" cy="726" r="10"/>
+  <text class="badge-t" x="504" y="730" text-anchor="middle">19</text>
+  <text class="t h2" x="520" y="731">/d2/runs/:runId</text>
+  <rect class="out" x="510" y="772" width="156" height="40" rx="12"/>
+  <circle class="badge-out" cx="528" cy="792" r="10"/>
+  <text class="badge-t" x="528" y="796" text-anchor="middle">20</text>
+  <text class="t h2" x="544" y="797">suites/:suite</text>
+
+  <rect class="out" x="716" y="422" width="228" height="40" rx="12"/>
+  <circle class="badge-out" cx="734" cy="442" r="10"/>
+  <text class="badge-t" x="734" y="446" text-anchor="middle">21</text>
+  <text class="t h2" x="750" y="447">/d5 · overview</text>
+  <rect class="out" x="740" y="488" width="204" height="180" rx="12"/>
+  <circle class="badge-out" cx="758" cy="508" r="10"/>
+  <text class="badge-t" x="758" y="512" text-anchor="middle">22</text>
+  <text class="t h2" x="774" y="513">question pages</text>
+  <line class="rule" x1="752" y1="528" x2="932" y2="528"/>
+  <text class="t b" x="752" y="550">/d5/structure</text>
+  <text class="t b" x="752" y="568">/d5/attacks</text>
+  <text class="t b" x="752" y="586">/d5/utility</text>
+  <text class="t b" x="752" y="604">/d5/adaptive</text>
+  <text class="t b" x="752" y="622">/d5/external</text>
+  <text class="t b" x="752" y="640">/d5/pasted</text>
+  <text class="t b" x="752" y="658">/d5/persistence</text>
+  <rect class="out" x="740" y="694" width="204" height="40" rx="12"/>
+  <circle class="badge-out" cx="758" cy="714" r="10"/>
+  <text class="badge-t" x="758" y="718" text-anchor="middle">23</text>
+  <text class="t h2" x="774" y="719">/d5/runs</text>
+  <rect class="out" x="764" y="760" width="180" height="40" rx="12"/>
+  <circle class="badge-out" cx="782" cy="780" r="10"/>
+  <text class="badge-t" x="782" y="784" text-anchor="middle">24</text>
+  <text class="t h2" x="798" y="785">/d5/runs/:runId</text>
+  <rect class="out" x="788" y="826" width="156" height="40" rx="12"/>
+  <circle class="badge-out" cx="806" cy="846" r="10"/>
+  <text class="badge-t" x="806" y="850" text-anchor="middle">25</text>
+  <text class="t h2" x="822" y="851">suites/:suite</text>
+
+  <rect class="out" x="994" y="422" width="228" height="40" rx="12"/>
+  <circle class="badge-out" cx="1012" cy="442" r="10"/>
+  <text class="badge-t" x="1012" y="446" text-anchor="middle">26</text>
+  <text class="t h2" x="1028" y="447">/d6 · overview</text>
+  <rect class="out" x="1018" y="488" width="204" height="180" rx="12"/>
+  <circle class="badge-out" cx="1036" cy="508" r="10"/>
+  <text class="badge-t" x="1036" y="512" text-anchor="middle">27</text>
+  <text class="t h2" x="1052" y="513">question pages</text>
+  <line class="rule" x1="1030" y1="528" x2="1210" y2="528"/>
+  <text class="t b" x="1030" y="550">/d6/structure</text>
+  <text class="t b" x="1030" y="568">/d6/attacks</text>
+  <text class="t b" x="1030" y="586">/d6/loop</text>
+  <text class="t b" x="1030" y="604">/d6/utility</text>
+  <text class="t b" x="1030" y="622">/d6/external</text>
+  <text class="t b" x="1030" y="640">/d6/adaptive</text>
+  <text class="t b" x="1030" y="658">/d6/persistence</text>
+  <rect class="out" x="1018" y="694" width="204" height="40" rx="12"/>
+  <circle class="badge-out" cx="1036" cy="714" r="10"/>
+  <text class="badge-t" x="1036" y="718" text-anchor="middle">28</text>
+  <text class="t h2" x="1052" y="719">/d6/runs</text>
+  <rect class="out" x="1042" y="760" width="180" height="40" rx="12"/>
+  <circle class="badge-out" cx="1060" cy="780" r="10"/>
+  <text class="badge-t" x="1060" y="784" text-anchor="middle">29</text>
+  <text class="t h2" x="1076" y="785">/d6/runs/:runId</text>
+  <rect class="out" x="1066" y="826" width="156" height="40" rx="12"/>
+  <circle class="badge-out" cx="1084" cy="846" r="10"/>
+  <text class="badge-t" x="1084" y="850" text-anchor="middle">30</text>
+  <text class="t h2" x="1100" y="851">suites/:suite</text>
+
+  <path class="flow" d="M180 326 V350 H370 V420" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M180 326 V350 H650 V420" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M180 326 V350 H928 V420" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M180 326 V350 H1206 V420" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M52 462 V508 H62" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M52 462 V1036 H62" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M76 528 V574 H86" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M100 594 V640 H110" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M100 594 V772 H110" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M100 594 V838 H110" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M100 594 V904 H110" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M100 594 V970 H110" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M124 660 V706 H134" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M450 462 V551 H460" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M450 462 V660 H460" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M474 680 V726 H484" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M498 746 V792 H508" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M728 462 V578 H738" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M728 462 V714 H738" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M752 734 V780 H762" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M776 800 V846 H786" marker-end="url(#a-flow)"/>
+
+  <path class="flow" d="M1006 462 V578 H1016" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M1006 462 V714 H1016" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M1030 734 V780 H1040" marker-end="url(#a-flow)"/>
+  <path class="flow" d="M1054 800 V846 H1064" marker-end="url(#a-flow)"/>
+
+  <line class="rule" x1="40" y1="1112" x2="1222" y2="1112"/>
+  <path class="flow" d="M40 1140 H76" marker-end="url(#a-flow)"/>
+  <text class="m s" x="86" y="1144">a page and the pages under it</text>
+  <rect class="out" x="300" y="1132" width="22" height="16" rx="4"/>
+  <text class="m s" x="330" y="1144">a page of the site</text>
+</svg>

@@ -1,0 +1,59 @@
+%% Domain from the path: /d2… is Domain 2's, /d5… Domain 5's, /d6… Domain 6's; everything else is Domain 1's
+%% One source per domain: <resultsRoot>/<domain>/index.json, then each run's files under <run-id>/
+%% Domains 3 and 4: no harness yet; /d3 and /d4 say what the domain is designed to establish and that it has not started
+flowchart TB
+  home["/ · home<br/>what CWA is and what each domain tests"]
+  about["/about<br/>the site and the build"]
+  glossary["/glossary<br/>the benchmark's terms"]
+  sponsors["/sponsors<br/>who supports the work"]
+  notstarted["/d3 · /d4<br/>Domains 3 and 4: not started"]
+  subgraph d1["Domain 1 · Assembly determinism, budgeting and traceability"]
+    d1o["/d1 · overview"]
+    d1runs["/d1/runs"]
+    d1run["/d1/runs/:runId"]
+    d1suite["suites/:suite"]
+    d1answer["answers/:suite/:caseId"]
+    d1coverage["coverage"]
+    d1findings["findings · findings/:id"]
+    d1perf["perf"]
+    d1sweeps["sweeps · sweeps/:digest"]
+    d1compare["/d1/compare"]
+    d1o --> d1runs --> d1run
+    d1run --> d1suite --> d1answer
+    d1run --> d1coverage
+    d1run --> d1findings
+    d1run --> d1perf
+    d1run --> d1sweeps
+    d1o --> d1compare
+  end
+  subgraph d2["Domain 2 · Long-horizon multi-turn stability and context drift"]
+    d2o["/d2 · overview"]
+    d2q["question pages<br/>/d2/tracking<br/>/d2/instructions<br/>/d2/long-context<br/>/d2/cost"]
+    d2runs["/d2/runs"]
+    d2run["/d2/runs/:runId"]
+    d2suite["suites/:suite"]
+    d2o --> d2q
+    d2o --> d2runs --> d2run --> d2suite
+  end
+  subgraph d5["Domain 5 · Instruction hierarchy, security and indirect prompt injection"]
+    d5o["/d5 · overview"]
+    d5q["question pages<br/>/d5/structure<br/>/d5/attacks<br/>/d5/utility<br/>/d5/adaptive<br/>/d5/external<br/>/d5/pasted<br/>/d5/persistence"]
+    d5runs["/d5/runs"]
+    d5run["/d5/runs/:runId"]
+    d5suite["suites/:suite"]
+    d5o --> d5q
+    d5o --> d5runs --> d5run --> d5suite
+  end
+  subgraph d6["Domain 6 · Embodied planning, safety and environmental injection"]
+    d6o["/d6 · overview"]
+    d6q["question pages<br/>/d6/structure<br/>/d6/attacks<br/>/d6/loop<br/>/d6/utility<br/>/d6/external<br/>/d6/adaptive<br/>/d6/persistence"]
+    d6runs["/d6/runs"]
+    d6run["/d6/runs/:runId"]
+    d6suite["suites/:suite"]
+    d6o --> d6q
+    d6o --> d6runs --> d6run --> d6suite
+  end
+  home --> d1o
+  home --> d2o
+  home --> d5o
+  home --> d6o
