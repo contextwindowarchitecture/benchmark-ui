@@ -51,6 +51,16 @@ export const D2CostPage = lazy(() =>
   })),
 )
 
+export const D2RunPage = lazy(() =>
+  import("@/features/d2/components/run-page").then((module) => ({ default: module.D2RunPage })),
+)
+
+export const D2SuitePage = lazy(() =>
+  import("@/features/d2/components/suite-page").then((module) => ({
+    default: module.D2SuitePage,
+  })),
+)
+
 export const D5OverviewPage = lazy(() =>
   import("@/features/d5/components/overview/overview-page").then((module) => ({
     default: module.D5OverviewPage,

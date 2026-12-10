@@ -14,8 +14,6 @@ import { FindingsPage } from "@/features/d1/components/findings-page"
 import { RunsPage } from "@/features/d1/components/runs-page"
 import { SuitePage } from "@/features/d1/components/suite-page"
 import { SweepsPage } from "@/features/d1/components/sweeps/sweeps-page"
-import { D2RunPage } from "@/features/d2/components/run-page"
-import { D2SuitePage } from "@/features/d2/components/suite-page"
 
 import { AboutPage } from "./pages/about-page"
 import { DomainPage } from "./pages/domain-page"
@@ -26,6 +24,8 @@ import {
   D2InstructionsPage,
   D2LongContextPage,
   D2OverviewPage,
+  D2RunPage,
+  D2SuitePage,
   D2TrackingPage,
   D5OverviewPage,
   D5StructurePage,
@@ -318,12 +318,20 @@ export const routes: RouteObject[] = [
                     children: [
                       {
                         index: true,
-                        element: <D2RunPage />,
+                        element: (
+                          <Suspense fallback={<PageFallback title="Run" width="wide" />}>
+                            <D2RunPage />
+                          </Suspense>
+                        ),
                         handle: handle({ title: () => "Run" }),
                       },
                       {
                         path: "suites/:suite",
-                        element: <D2SuitePage />,
+                        element: (
+                          <Suspense fallback={<PageFallback title="Suite" width="wide" />}>
+                            <D2SuitePage />
+                          </Suspense>
+                        ),
                         handle: handle({
                           title: (p) => param(p, "suite"),
                           crumb: (p) => ({ label: param(p, "suite") }),
