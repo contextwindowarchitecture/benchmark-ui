@@ -301,6 +301,11 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
     vocabulary formats each. Every Domain 5 interval is labelled with what the suite resamples (task instances, SEP
     cases and LLMail-Inject's teams, conversations), since the bootstrap block records Domain 2's method name for
     every domain (ask 23).
+  - The run page's metrics (every metric by arm and tier, 459 in Domain 2's fixture, 1,550 in Domain 6's) are one
+    disclosure per suite, each naming its count and its failures: a suite with a failing metric opens by default, a
+    filter opens every suite it matches, the rest open on request, and only an open suite's table is in the
+    document, so Domain 6's run page renders about fourteen hundred nodes closed where it rendered thirty-eight
+    thousand. Which suites are open is local state.
   - Domain 5's rows are not browsed: its suite pages list each row file with its rows and a download, and the typed
     summaries stand in for them. The extraction page (S6's extractors and the state they write) and the attack
     breakdowns by family and carrier wait for the harness to type them (ask 20); the panels say so.
@@ -312,7 +317,11 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
     id names, as Domain 5's are, and its intervals are labelled with what each suite resamples (task instances,
     probes, held-out probes, homes). S3's differences from one shot (`s3.asr_minus_s2`, `s3.tsr_minus_s2`) are
     one arm's points, read with the per-arm metrics, not as pairs. S2's `by_arm` list (verdicts by attack family,
-    carrier, position and text carrier) is open and not read; the attacks page says so. Domain 6's rows are not
+    carrier, position and text carrier) is open and not read; the attacks page says so. The overview headlines
+    what the write-up does: one-shot attacks and task success, the loop's both, the pre-declared comparisons (the
+    six pairs `src/content/d6/trust.ts` names from the write-up, each read from S2's and S3's paired metrics, a
+    pair a suite did not run said so), the external sets' goal F1 and refusals, the adaptive attacker, and S6's
+    persistence by attack with the stores. Domain 6's rows are not
     browsed either: its suite pages list each row file with a download. Its run page reads the task indexes
     (scenes, horizon bands, variants, planted hazards, hazardous commands and twins), the attack index (templates
     by family and split, carriers, the grid cells skipped) and the external index (probes by tier, the probes the
