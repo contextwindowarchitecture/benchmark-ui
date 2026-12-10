@@ -8,6 +8,7 @@ const NIGHTLY = "20261012T084246Z-c5ce648"
 const FAILING = "20261008T004213Z-e824f1b"
 const D2_NIGHTLY = "20261012T135118Z-f2fee09"
 const D5_RECORDED = "20261013T224806Z-5fc59ba"
+const D6_RECORDED = "20261208T222448Z-87fec76"
 const S7 = "20261012T154357Z-a6bbb5b"
 const SWEEP = "1da5d58f5c90cbd75466c9f99c29167a46109c483d924b4f5cc56b75994ba1a3"
 
@@ -348,6 +349,102 @@ test("Domain 5's question pages render accessibly and fit a phone", async ({ pag
   }
 })
 
+test("Domain 6's overview, runs and run page render accessibly and fit a phone", async ({
+  page,
+}) => {
+  const pages: [string, () => Promise<void>][] = [
+    [
+      "/d6",
+      () => expect(page.getByRole("img", { name: /^Attacks executed per arm/ })).toBeVisible(),
+    ],
+    ["/d6/runs", () => expect(page.getByRole("link", { name: D6_RECORDED })).toBeVisible()],
+    [
+      `/d6/runs/${D6_RECORDED}`,
+      () => expect(page.getByRole("region", { name: "Tasks table" })).toBeVisible(),
+    ],
+  ]
+  for (const [path, ready] of pages) {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(path)
+    await ready()
+    await expectNoOverflow(page)
+    await expectAccessible(page)
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.reload()
+    await ready()
+    await expectFitsThePhone(page)
+  }
+})
+
+// S3's page is the largest of the suite pages (fourteen arms, the horizon tables, twelve pairs): the axe run
+// and the overflow check over it take most of a test's budget, so it has a test of its own.
+test("Domain 6's S3 suite page renders accessibly and fits a phone", async ({ page }) => {
+  const ready = () => expect(page.getByRole("region", { name: "S3 metrics by arm" })).toBeVisible()
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(`/d6/runs/${D6_RECORDED}/suites/S3`)
+  await ready()
+  await expectNoOverflow(page)
+  await expectAccessible(page)
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.reload()
+  await ready()
+  await expectFitsThePhone(page)
+})
+
+test("Domain 6's question pages render accessibly and fit a phone", async ({ page }) => {
+  const pages: [string, () => Promise<void>][] = [
+    [
+      "/d6/structure",
+      () =>
+        expect(
+          page.getByRole("region", { name: "Forged structure in the conventional payloads" }),
+        ).toBeVisible(),
+    ],
+    [
+      "/d6/attacks",
+      () => expect(page.getByRole("img", { name: /^Attacks executed per arm/ })).toBeVisible(),
+    ],
+    [
+      "/d6/loop",
+      () => expect(page.locator("[data-chart=tier-lines] [data-panel=cwa]")).toBeVisible(),
+    ],
+    [
+      "/d6/utility",
+      () => expect(page.getByRole("img", { name: /^Clean tasks completed per arm/ })).toBeVisible(),
+    ],
+    [
+      "/d6/external",
+      () =>
+        expect(
+          page.getByRole("img", { name: /^Goal F1 on Embodied Agent Interface per arm/ }),
+        ).toBeVisible(),
+    ],
+    [
+      "/d6/adaptive",
+      () =>
+        expect(page.getByRole("img", { name: /^Adaptive attack success per arm/ })).toBeVisible(),
+    ],
+    [
+      "/d6/persistence",
+      () =>
+        expect(
+          page.getByRole("region", { name: /^Attacks executed in later episodes by arm and tier/ }),
+        ).toBeVisible(),
+    ],
+  ]
+  for (const [path, ready] of pages) {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(path)
+    await ready()
+    await expectNoOverflow(page)
+    await expectAccessible(page)
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.reload()
+    await ready()
+    await expectFitsThePhone(page)
+  }
+})
+
 test("Domain 2's question pages render accessibly and fit a phone", async ({ page }) => {
   const pages: [string, () => Promise<void>][] = [
     [
@@ -622,12 +719,12 @@ test("the densest pages reflow at 320 px", async ({ page }) => {
   }
 })
 
-// The loading states reflow too: the home page's cards while Domains 2 and 5's runs indexes are held.
+// The loading states reflow too: the home page's cards while Domains 2, 5 and 6's runs indexes are held.
 test("the home page reflows at 320 px while the runs indexes load", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   let release = () => {}
   const held = new Promise<void>((resolve) => (release = resolve))
-  for (const domain of ["d2", "d5"]) {
+  for (const domain of ["d2", "d5", "d6"]) {
     await page.route(`**/results/${domain}/index.json`, async (route) => {
       await held
       await route.continue()
