@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
 import { D6_FIXTURE_RUNS } from "@/test/fixture-fetch"
@@ -52,6 +53,10 @@ describe("Domain 6's run page", () => {
     expect(within(sab).getByText("154")).toBeInTheDocument()
 
     const metrics = await loaded("metrics")
+    // Each suite's metrics open on request; S5's are closed until asked for.
+    const user = userEvent.setup()
+    await user.click(await metrics.findByRole("button", { name: /^S5 / }))
+    await user.click(metrics.getByRole("button", { name: /^S2 / }))
     expect(await metrics.findAllByText("s5.asr_static")).not.toHaveLength(0)
     expect(metrics.getAllByText("horizon 8").length).toBeGreaterThan(0)
     expect(await loaded("files")).toBeTruthy()

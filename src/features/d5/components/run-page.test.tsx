@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
 import { D5_FIXTURE_RUNS } from "@/test/fixture-fetch"
@@ -49,6 +50,10 @@ describe("Domain 5's run page", () => {
     ).toBeInTheDocument()
 
     const metrics = await loaded("metrics")
+    // Each suite's metrics open on request; S5's are closed until asked for.
+    const user = userEvent.setup()
+    await user.click(await metrics.findByRole("button", { name: /^S5 / }))
+    await user.click(metrics.getByRole("button", { name: /^S2 / }))
     // S5's rates are filed under S5, not S2 (ask 22), and a length is named as tokens.
     expect(await metrics.findAllByText("s5.asr")).not.toHaveLength(0)
     expect(metrics.getAllByText("4k tokens").length).toBeGreaterThan(0)
