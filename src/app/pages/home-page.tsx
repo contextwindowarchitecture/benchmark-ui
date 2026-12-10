@@ -104,7 +104,7 @@ export function HomePage() {
       <PageSection
         id="domains"
         title="What the benchmark tests"
-        description="Five domains, each designed to establish one thing about CWA. The first two have results so far."
+        description="Six domains, each designed to establish one thing about CWA; a domain whose harness has not started is marked."
       >
         <DataRegion
           state={region}
