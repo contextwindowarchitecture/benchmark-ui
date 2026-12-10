@@ -68,6 +68,7 @@ const loading: { [D in SchemaDomain]?: Promise<void> } = {}
 const LOADERS: { [D in Exclude<SchemaDomain, "d1">]: () => Promise<ValidatorTable> } = {
   d2: () => import("./schema/generated/d2/validators-by-kind").then((module) => module.validators),
   d5: () => import("./schema/generated/d5/validators-by-kind").then((module) => module.validators),
+  d6: () => import("./schema/generated/d6/validators-by-kind").then((module) => module.validators),
 }
 
 /**

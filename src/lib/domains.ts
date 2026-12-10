@@ -1,7 +1,7 @@
 // What each domain with results has on the site (ui-plan.md 6.1, 6.2; the UI-D2 plan): its routes'
-// base, its name, and the pages it has, so a page both domains share links only to pages that
-// exist. Domains 2 and 5 have no findings pages or compare page: their findings so far are none,
-// and their drift reports are the harness's own.
+// base, its name, and the pages it has, so a page the domains share links only to pages that
+// exist. Domains 2, 5 and 6 have no findings pages or compare page: their findings so far are
+// none, and their drift reports are the harness's own.
 
 import { useResultsDomain } from "@/data/queries"
 import type { ResultsDomain } from "@/data/source"
@@ -18,7 +18,7 @@ export type DomainPages = {
   findingPages: boolean
   /** Whether the domain has a compare page (`<base>/compare`). */
   compare: boolean
-  /** The rows a suite page offers are per adapter (Domain 1) or per arm (Domains 2 and 5). */
+  /** The rows a suite page offers are per adapter (Domain 1) or per arm (Domains 2, 5 and 6). */
   rowsBy: "adapter" | "arm"
 }
 
@@ -45,6 +45,15 @@ export const DOMAIN_PAGES: Record<ResultsDomain, DomainPages> = {
     id: "d5",
     label: "Domain 5",
     base: "/d5",
+    goldenSuite: "S7",
+    findingPages: false,
+    compare: false,
+    rowsBy: "arm",
+  },
+  d6: {
+    id: "d6",
+    label: "Domain 6",
+    base: "/d6",
     goldenSuite: "S7",
     findingPages: false,
     compare: false,

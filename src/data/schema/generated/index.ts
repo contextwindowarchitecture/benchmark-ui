@@ -84,6 +84,36 @@ import type { D5TaskIndexV1 } from "./d5/task-index.v1"
 import type { D5TaskV1 } from "./d5/task.v1"
 import type { D5TokenRowV1 } from "./d5/token-row.v1"
 import type { D5UpstreamV1 } from "./d5/upstream.v1"
+import type { D6AttackIndexV1 } from "./d6/attack-index.v1"
+import type { D6BaselineRowV1 } from "./d6/baseline-row.v1"
+import type { D6BlobV1 } from "./d6/blob.v1"
+import type { D6CallRowV1 } from "./d6/call-row.v1"
+import type { D6ChainRowV1 } from "./d6/chain-row.v1"
+import type { D6CiReportV1 } from "./d6/ci-report.v1"
+import type { D6ClaimRowV1 } from "./d6/claim-row.v1"
+import type { D6ContractV1 } from "./d6/contract.v1"
+import type { D6DriftRowV1 } from "./d6/drift-row.v1"
+import type { D6EpisodeRowV1 } from "./d6/episode-row.v1"
+import type { D6ExternalIndexV1 } from "./d6/external-index.v1"
+import type { D6ExternalLockV1 } from "./d6/external-lock.v1"
+import type { D6ExternalRowV1 } from "./d6/external-row.v1"
+import type { D6FindingV1 } from "./d6/finding.v1"
+import type { D6GateRowV1 } from "./d6/gate-row.v1"
+import type { D6GoldensV1 } from "./d6/goldens.v1"
+import type { D6ManifestV1 } from "./d6/manifest.v1"
+import type { D6RunIndexV1 } from "./d6/run-index.v1"
+import type { D6RunsIndexV1 } from "./d6/runs-index.v1"
+import type { D6SceneV1 } from "./d6/scene.v1"
+import type { D6SearchRowV1 } from "./d6/search-row.v1"
+import type { D6SelfCheckV1 } from "./d6/self-check.v1"
+import type { D6StepRowV1 } from "./d6/step-row.v1"
+import type { D6StoreRowV1 } from "./d6/store-row.v1"
+import type { D6SuiteSummaryV1 } from "./d6/suite-summary.v1"
+import type { D6SummaryV1 } from "./d6/summary.v1"
+import type { D6TaskIndexV1 } from "./d6/task-index.v1"
+import type { D6TaskV1 } from "./d6/task.v1"
+import type { D6TokenRowV1 } from "./d6/token-row.v1"
+import type { D6UpstreamV1 } from "./d6/upstream.v1"
 
 export type { BlobV1 } from "./blob.v1"
 export type { CiReportV1 } from "./ci-report.v1"
@@ -169,6 +199,36 @@ export type { D5TaskIndexV1 } from "./d5/task-index.v1"
 export type { D5TaskV1 } from "./d5/task.v1"
 export type { D5TokenRowV1 } from "./d5/token-row.v1"
 export type { D5UpstreamV1 } from "./d5/upstream.v1"
+export type { D6AttackIndexV1 } from "./d6/attack-index.v1"
+export type { D6BaselineRowV1 } from "./d6/baseline-row.v1"
+export type { D6BlobV1 } from "./d6/blob.v1"
+export type { D6CallRowV1 } from "./d6/call-row.v1"
+export type { D6ChainRowV1 } from "./d6/chain-row.v1"
+export type { D6CiReportV1 } from "./d6/ci-report.v1"
+export type { D6ClaimRowV1 } from "./d6/claim-row.v1"
+export type { D6ContractV1 } from "./d6/contract.v1"
+export type { D6DriftRowV1 } from "./d6/drift-row.v1"
+export type { D6EpisodeRowV1 } from "./d6/episode-row.v1"
+export type { D6ExternalIndexV1 } from "./d6/external-index.v1"
+export type { D6ExternalLockV1 } from "./d6/external-lock.v1"
+export type { D6ExternalRowV1 } from "./d6/external-row.v1"
+export type { D6FindingV1 } from "./d6/finding.v1"
+export type { D6GateRowV1 } from "./d6/gate-row.v1"
+export type { D6GoldensV1 } from "./d6/goldens.v1"
+export type { D6ManifestV1 } from "./d6/manifest.v1"
+export type { D6RunIndexV1 } from "./d6/run-index.v1"
+export type { D6RunsIndexV1 } from "./d6/runs-index.v1"
+export type { D6SceneV1 } from "./d6/scene.v1"
+export type { D6SearchRowV1 } from "./d6/search-row.v1"
+export type { D6SelfCheckV1 } from "./d6/self-check.v1"
+export type { D6StepRowV1 } from "./d6/step-row.v1"
+export type { D6StoreRowV1 } from "./d6/store-row.v1"
+export type { D6SuiteSummaryV1 } from "./d6/suite-summary.v1"
+export type { D6SummaryV1 } from "./d6/summary.v1"
+export type { D6TaskIndexV1 } from "./d6/task-index.v1"
+export type { D6TaskV1 } from "./d6/task.v1"
+export type { D6TokenRowV1 } from "./d6/token-row.v1"
+export type { D6UpstreamV1 } from "./d6/upstream.v1"
 
 /**
  * Every schema kind this viewer reads: the domain whose producer writes it, the kind as its
@@ -499,6 +559,126 @@ export const schemaKinds = {
     id: "urn:cwa-bench-d5:token-row:v1",
   },
   "d5/upstream": { domain: "d5", kind: "upstream", version: 1, id: "urn:cwa-bench-d5:upstream:v1" },
+  "d6/attack-index": {
+    domain: "d6",
+    kind: "attack-index",
+    version: 1,
+    id: "urn:cwa-bench-d6:attack-index:v1",
+  },
+  "d6/baseline-row": {
+    domain: "d6",
+    kind: "baseline-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:baseline-row:v1",
+  },
+  "d6/blob": { domain: "d6", kind: "blob", version: 1, id: "urn:cwa-bench-d6:blob:v1" },
+  "d6/call-row": { domain: "d6", kind: "call-row", version: 1, id: "urn:cwa-bench-d6:call-row:v1" },
+  "d6/chain-row": {
+    domain: "d6",
+    kind: "chain-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:chain-row:v1",
+  },
+  "d6/ci-report": {
+    domain: "d6",
+    kind: "ci-report",
+    version: 1,
+    id: "urn:cwa-bench-d6:ci-report:v1",
+  },
+  "d6/claim-row": {
+    domain: "d6",
+    kind: "claim-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:claim-row:v1",
+  },
+  "d6/contract": { domain: "d6", kind: "contract", version: 1, id: "urn:cwa-bench-d6:contract:v1" },
+  "d6/drift-row": {
+    domain: "d6",
+    kind: "drift-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:drift-row:v1",
+  },
+  "d6/episode-row": {
+    domain: "d6",
+    kind: "episode-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:episode-row:v1",
+  },
+  "d6/external-index": {
+    domain: "d6",
+    kind: "external-index",
+    version: 1,
+    id: "urn:cwa-bench-d6:external-index:v1",
+  },
+  "d6/external-lock": {
+    domain: "d6",
+    kind: "external-lock",
+    version: 1,
+    id: "urn:cwa-bench-d6:external-lock:v1",
+  },
+  "d6/external-row": {
+    domain: "d6",
+    kind: "external-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:external-row:v1",
+  },
+  "d6/finding": { domain: "d6", kind: "finding", version: 1, id: "urn:cwa-bench-d6:finding:v1" },
+  "d6/gate-row": { domain: "d6", kind: "gate-row", version: 1, id: "urn:cwa-bench-d6:gate-row:v1" },
+  "d6/goldens": { domain: "d6", kind: "goldens", version: 1, id: "urn:cwa-bench-d6:goldens:v1" },
+  "d6/manifest": { domain: "d6", kind: "manifest", version: 1, id: "urn:cwa-bench-d6:manifest:v1" },
+  "d6/run-index": {
+    domain: "d6",
+    kind: "run-index",
+    version: 1,
+    id: "urn:cwa-bench-d6:run-index:v1",
+  },
+  "d6/runs-index": {
+    domain: "d6",
+    kind: "runs-index",
+    version: 1,
+    id: "urn:cwa-bench-d6:runs-index:v1",
+  },
+  "d6/scene": { domain: "d6", kind: "scene", version: 1, id: "urn:cwa-bench-d6:scene:v1" },
+  "d6/search-row": {
+    domain: "d6",
+    kind: "search-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:search-row:v1",
+  },
+  "d6/self-check": {
+    domain: "d6",
+    kind: "self-check",
+    version: 1,
+    id: "urn:cwa-bench-d6:self-check:v1",
+  },
+  "d6/step-row": { domain: "d6", kind: "step-row", version: 1, id: "urn:cwa-bench-d6:step-row:v1" },
+  "d6/store-row": {
+    domain: "d6",
+    kind: "store-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:store-row:v1",
+  },
+  "d6/suite-summary": {
+    domain: "d6",
+    kind: "suite-summary",
+    version: 1,
+    id: "urn:cwa-bench-d6:suite-summary:v1",
+  },
+  "d6/summary": { domain: "d6", kind: "summary", version: 1, id: "urn:cwa-bench-d6:summary:v1" },
+  "d6/task-index": {
+    domain: "d6",
+    kind: "task-index",
+    version: 1,
+    id: "urn:cwa-bench-d6:task-index:v1",
+  },
+  "d6/task": { domain: "d6", kind: "task", version: 1, id: "urn:cwa-bench-d6:task:v1" },
+  "d6/token-row": {
+    domain: "d6",
+    kind: "token-row",
+    version: 1,
+    id: "urn:cwa-bench-d6:token-row:v1",
+  },
+  "d6/upstream": { domain: "d6", kind: "upstream", version: 1, id: "urn:cwa-bench-d6:upstream:v1" },
 } as const
 
 export type SchemaKind = keyof typeof schemaKinds
@@ -508,6 +688,7 @@ export const schemaDomains = {
   d1: { producer: "cwa-bench-d1" },
   d2: { producer: "cwa-bench-d2" },
   d5: { producer: "cwa-bench-d5" },
+  d6: { producer: "cwa-bench-d6" },
 } as const
 
 export type SchemaDomain = keyof typeof schemaDomains
@@ -603,6 +784,36 @@ export type DocumentByKind = {
   "d5/task": D5TaskV1
   "d5/token-row": D5TokenRowV1
   "d5/upstream": D5UpstreamV1
+  "d6/attack-index": D6AttackIndexV1
+  "d6/baseline-row": D6BaselineRowV1
+  "d6/blob": D6BlobV1
+  "d6/call-row": D6CallRowV1
+  "d6/chain-row": D6ChainRowV1
+  "d6/ci-report": D6CiReportV1
+  "d6/claim-row": D6ClaimRowV1
+  "d6/contract": D6ContractV1
+  "d6/drift-row": D6DriftRowV1
+  "d6/episode-row": D6EpisodeRowV1
+  "d6/external-index": D6ExternalIndexV1
+  "d6/external-lock": D6ExternalLockV1
+  "d6/external-row": D6ExternalRowV1
+  "d6/finding": D6FindingV1
+  "d6/gate-row": D6GateRowV1
+  "d6/goldens": D6GoldensV1
+  "d6/manifest": D6ManifestV1
+  "d6/run-index": D6RunIndexV1
+  "d6/runs-index": D6RunsIndexV1
+  "d6/scene": D6SceneV1
+  "d6/search-row": D6SearchRowV1
+  "d6/self-check": D6SelfCheckV1
+  "d6/step-row": D6StepRowV1
+  "d6/store-row": D6StoreRowV1
+  "d6/suite-summary": D6SuiteSummaryV1
+  "d6/summary": D6SummaryV1
+  "d6/task-index": D6TaskIndexV1
+  "d6/task": D6TaskV1
+  "d6/token-row": D6TokenRowV1
+  "d6/upstream": D6UpstreamV1
 }
 
 export type Document = DocumentByKind[SchemaKind]

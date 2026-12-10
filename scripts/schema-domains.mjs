@@ -23,4 +23,10 @@ export const SCHEMA_DOMAINS = [
     schemas: "vendor/cwa-bench/domain5/schemas",
     prefix: "D5",
   },
+  {
+    id: "d6",
+    producer: "cwa-bench-d6",
+    schemas: "vendor/cwa-bench/domain6/schemas",
+    prefix: "D6",
+  },
 ]

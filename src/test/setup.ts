@@ -8,6 +8,7 @@ import { loadValidators } from "@/data/validate"
 // directly (the model tests, fixtureRows) find them loaded.
 await loadValidators("d2")
 await loadValidators("d5")
+await loadValidators("d6")
 
 afterEach(() => {
   cleanup()

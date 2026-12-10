@@ -1,8 +1,9 @@
 // Serves each domain's results tree under /results/<domain>/ in `vite dev` and `vite preview`
 // (ui-plan.md 5.1): the benchmark checkout's domain<n>/results/d<n> when it is there beside this
 // repository, else the vendored fixture runs; VITE_RESULTS_DIR overrides Domain 1's,
-// VITE_D2_RESULTS_DIR Domain 2's and VITE_D5_RESULTS_DIR Domain 5's. Directory listing stays off, .json is
-// application/json and .jsonl is application/x-ndjson, as the deployed server will serve them.
+// VITE_D2_RESULTS_DIR Domain 2's, VITE_D5_RESULTS_DIR Domain 5's and VITE_D6_RESULTS_DIR Domain 6's.
+// Directory listing stays off, .json is application/json and .jsonl is application/x-ndjson, as the
+// deployed server will serve them.
 // The app never relies on the symlinks a results directory may hold (latest, nightly): aliases
 // come from the runs index (DESIGN.md 6.4).
 
@@ -34,6 +35,13 @@ export const RESULT_DOMAINS = [
     checkout: "../benchmark/domain5/results/d5",
     fixtures: "vendor/cwa-bench/domain5/fixtures/runs",
     env: "VITE_D5_RESULTS_DIR",
+  },
+  {
+    id: "d6",
+    mount: "/results/d6",
+    checkout: "../benchmark/domain6/results/d6",
+    fixtures: "vendor/cwa-bench/domain6/fixtures/runs",
+    env: "VITE_D6_RESULTS_DIR",
   },
 ] as const
 

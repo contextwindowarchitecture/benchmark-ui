@@ -30,6 +30,8 @@ export default defineConfig({
         env: {
           VITE_RESULTS_DIR: "vendor/cwa-bench/domain1/fixtures/runs",
           VITE_D2_RESULTS_DIR: "vendor/cwa-bench/domain2/fixtures/runs",
+          VITE_D5_RESULTS_DIR: "vendor/cwa-bench/domain5/fixtures/runs",
+          VITE_D6_RESULTS_DIR: "vendor/cwa-bench/domain6/fixtures/runs",
         },
         timeout: 60_000,
       },

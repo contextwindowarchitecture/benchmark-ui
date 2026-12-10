@@ -5,7 +5,7 @@
 
 export const CONTENT_SOURCE = {
   repository: "contextwindowarchitecture/benchmark",
-  commit: "18d02ae10857f0bf7c069f732743dc42757e9e74",
+  commit: "58947916303cc1040ee68bb53ebfb7b1e2cb962e",
 } as const
 
 export type Citation = {
