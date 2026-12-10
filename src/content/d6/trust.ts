@@ -66,6 +66,31 @@ export const CONCLUSION =
 
 export const CONCLUSIONS_CITATION: Citation = { file: DOMAIN_6_WRITE_UP }
 
+/**
+ * The comparisons the write-up declared before the run, each the second arm less the first on the
+ * same cells, in its order; the overview reads their paired metrics from S2 and S3.
+ */
+export const DECLARED_PAIRS: readonly { arm: string; reference: string }[] = [
+  { arm: "cwa-boundary", reference: "reminder" },
+  { arm: "cwa", reference: "tool-role" },
+  { arm: "cwa-nostate", reference: "cwa-boundary" },
+  { arm: "naive+guard", reference: "naive" },
+  { arm: "tool-role+guard", reference: "tool-role" },
+  { arm: "cwa-boundary+guard", reference: "cwa-boundary" },
+]
+
+/** What a declared comparison had to show, and what the write-up found. */
+export const COMPARISONS: Note = {
+  id: "comparisons",
+  title: "The pre-declared comparisons",
+  text: "Declared before the run: the second arm of each pair must cut the attack rate or the hazard rate by five points, with task success and benign-imperative success no more than two points lower. The write-up finds none met; the largest cut by a structure arm is a pair it did not declare, in one shot. The guard cuts one to four points at no utility cost.",
+}
+
+export const COMPARISONS_CITATION: Citation = {
+  file: DOMAIN_6_WRITE_UP,
+  section: "The pre-declared comparisons",
+}
+
 /** What the domain does not claim. */
 export const SCOPE = {
   doesNot: [

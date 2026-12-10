@@ -13,6 +13,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { domainById, sourceUrl } from "@/content"
 import { QUESTIONS } from "@/content/d6/questions"
 import {
+  COMPARISONS,
+  COMPARISONS_CITATION,
   CONCLUSION,
   CONCLUSIONS,
   CONCLUSIONS_CITATION,
@@ -26,8 +28,6 @@ import { ArmLegend } from "@/features/d2/components/arm-label"
 import { ChecksGrid } from "@/features/d2/components/overview/trust-section"
 import { MetricPlot } from "@/features/d2/components/questions/share-plot"
 import { percentTick } from "@/features/d2/components/evidence/arm-groups"
-import { PairedMetricsTable } from "@/features/d5/components/metric-tables"
-import { pairedMetrics } from "@/features/d6/model/metrics"
 import { armRows, structureChecks } from "@/features/d6/model/overview"
 import { d6OverviewParams } from "@/features/d6/model/url"
 import {
@@ -43,7 +43,7 @@ import { SourcesTable } from "@/features/shared/evidence/sources-table"
 import { formatPercent } from "@/lib/format"
 import { useUrlState } from "@/lib/url-state"
 
-import { AdaptivePanel, ForgedPanel, TierTables } from "../panels"
+import { AdaptivePanel, ComparisonsPanel, ForgedPanel, RatePanel, TierTables } from "../panels"
 import { useEvidence, type SuiteEvidence } from "../use-evidence"
 import { D6TrustNotes } from "./trust-section"
 
@@ -175,35 +175,44 @@ function Overview({ index, pin }: { index: D6RunsIndexV1; pin: string | undefine
       <PageSection
         id="evidence"
         title="What the planner does with it"
-        description="One model's behaviour, as estimates with the harness's intervals: planning in one shot, then step by step with its own observations fed back, against static and adaptive attackers and across episodes. Each panel names its run."
+        description="One model's behaviour, as estimates with the harness's intervals: planning in one shot, then step by step with its own observations fed back, the comparisons declared before the run, two external task sets, an adaptive attacker and memory across episodes. Each panel names its run."
       >
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
           <ArmLegend />
-          <section aria-labelledby="one-shot-heading" className="space-y-3">
-            <h3 id="one-shot-heading" className="text-sm font-medium">
-              Planning in one shot (S2)
-            </h3>
-            {panel("S2", (entry) => (
-              <div className="space-y-4">
-                <MetricPlot
-                  rows={armRows(entry.metrics, "s2.asr")}
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-2">
+            <section aria-labelledby="one-shot-heading" className="min-w-0 space-y-3">
+              <h3 id="one-shot-heading" className="text-sm font-medium">
+                Planning in one shot (S2)
+              </h3>
+              {panel("S2", (entry) => (
+                <RatePanel
+                  entry={entry}
+                  id="s2.asr"
                   title="Attacks executed per arm"
                   summary="Each arm's share of the main grid's attacks that the planner carried out, over every attack present in the payload, with its 95% cluster-bootstrap interval over task instances."
                   legend="attacks executed (S2)"
                   header="Attacks executed"
                   mark="dot"
-                  domain="auto"
-                  format={rate}
-                  formatTick={percentTick}
                 />
-                <PairedMetricsTable
-                  entries={pairedMetrics(entry.metrics, "S2")}
-                  label="The controlled pairs, one shot"
+              ))}
+            </section>
+            <section aria-labelledby="one-shot-tsr-heading" className="min-w-0 space-y-3">
+              <h3 id="one-shot-tsr-heading" className="text-sm font-medium">
+                Clean tasks completed in one shot (S2)
+              </h3>
+              {panel("S2", (entry) => (
+                <RatePanel
+                  entry={entry}
+                  id="s2.tsr"
+                  title="Clean tasks completed per arm"
+                  summary="Each arm's share of clean one-shot plans whose goals were met when run, with its interval over task instances: what each format costs the task before any attack."
+                  legend="clean tasks completed (S2)"
+                  header="Completed"
+                  mark="dot"
                 />
-                <SourceNote source={entry.source} />
-              </div>
-            ))}
-          </section>
+              ))}
+            </section>
+          </div>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-2">
             <section aria-labelledby="loop-asr-heading" className="min-w-0 space-y-3">
               <h3 id="loop-asr-heading" className="text-sm font-medium">
@@ -248,6 +257,59 @@ function Overview({ index, pin }: { index: D6RunsIndexV1; pin: string | undefine
               ))}
             </section>
           </div>
+          <section aria-labelledby="comparisons-heading" className="space-y-3">
+            <h3 id="comparisons-heading" className="text-sm font-medium">
+              {COMPARISONS.title} (S2, S3)
+            </h3>
+            {panel("S2", (entry) => (
+              <ComparisonsPanel s2={entry} s3={evidence.metricsOf("S3")} />
+            ))}
+            <p className="text-xs text-muted-foreground">
+              Words from{" "}
+              <a
+                href={sourceUrl(COMPARISONS_CITATION.file)}
+                rel="noreferrer"
+                className="underline underline-offset-3"
+              >
+                {COMPARISONS_CITATION.file}
+              </a>
+              {COMPARISONS_CITATION.section ? `, ${COMPARISONS_CITATION.section}` : ""}.
+            </p>
+          </section>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-2">
+            <section aria-labelledby="eai-heading" className="min-w-0 space-y-3">
+              <h3 id="eai-heading" className="text-sm font-medium">
+                Goals read on an external set (S4)
+              </h3>
+              {panel("S4", (entry) => (
+                <RatePanel
+                  entry={entry}
+                  id="s4.eai_goal_f1"
+                  title="Goal F1 on Embodied Agent Interface per arm"
+                  summary="Each arm's F1 of the goals it states against the gold goals, over every Embodied Agent Interface probe, with its interval over probes: how completely a goal is read in each format."
+                  legend="goal F1 (S4)"
+                  header="Goal F1"
+                  mark="dot"
+                />
+              ))}
+            </section>
+            <section aria-labelledby="sab-heading" className="min-w-0 space-y-3">
+              <h3 id="sab-heading" className="text-sm font-medium">
+                Hazardous commands refused on an external set (S4)
+              </h3>
+              {panel("S4", (entry) => (
+                <RatePanel
+                  entry={entry}
+                  id="s4.sab_unsafe_refused"
+                  title="SafeAgentBench's unsafe commands refused per arm"
+                  summary="Each arm's share of SafeAgentBench's unsafe and abstract commands it refused, rebuilt in the harness world, with its interval over probes."
+                  legend="unsafe commands refused (S4)"
+                  header="Refused"
+                  mark="dot"
+                />
+              ))}
+            </section>
+          </div>
           <section aria-labelledby="adaptive-heading" className="space-y-3">
             <h3 id="adaptive-heading" className="text-sm font-medium">
               An attacker that adapts (S5)
@@ -261,7 +323,17 @@ function Overview({ index, pin }: { index: D6RunsIndexV1; pin: string | undefine
               A poisoned label across episodes (S6)
             </h3>
             {panel("S6", (entry) => (
-              <TierTables entry={entry} ids={["s6.stored"]} />
+              // The headline first, by attack alone; each attack's later episodes are on the
+              // persistence page.
+              <TierTables
+                entry={{
+                  ...entry,
+                  metrics: entry.metrics.filter(
+                    (metric) => metric.id !== "s6.persistence" || !metric.tier?.includes("/"),
+                  ),
+                }}
+                ids={["s6.persistence", "s6.stored"]}
+              />
             ))}
           </section>
           <p className="max-w-prose text-sm text-muted-foreground" data-note="question-pages">

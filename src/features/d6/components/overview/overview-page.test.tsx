@@ -46,7 +46,37 @@ describe("Domain 6's overview", () => {
     expect(
       evidence.getAllByText(/95% cluster-bootstrap interval over task instances/).length,
     ).toBeGreaterThan(0)
-    expect(evidence.getByRole("cell", { name: /^cwa less naive: −4\.1 pp/ })).toBeInTheDocument()
+    expect(
+      evidence.getByRole("img", { name: /^Clean tasks completed per arm/ }),
+    ).toBeInTheDocument()
+    // The declared comparisons: one shot, the loop's attacks and the loop's tasks, per pair.
+    const comparisons = evidence.getByRole("region", { name: "The pre-declared comparisons" })
+    expect(within(comparisons).getAllByRole("row")).toHaveLength(7)
+    expect(
+      within(comparisons).getByRole("cell", {
+        name: /^cwa-boundary less reminder, Attacks executed, one shot \(S2\): −3\.0 pp/,
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(comparisons).getByRole("cell", {
+        name: /^cwa less tool-role, Clean tasks completed, in the loop \(S3\): −39\.2 pp/,
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(comparisons).getByRole("cell", {
+        name: "tool-role+guard less tool-role, Attacks executed, in the loop (S3): not run",
+      }),
+    ).toHaveTextContent("not run")
+    expect(evidence.getByRole("link", { name: "5 more pairs in S2" })).toHaveAttribute(
+      "href",
+      "/d6/attacks",
+    )
+    expect(
+      evidence.getByRole("img", { name: /^Goal F1 on Embodied Agent Interface per arm/ }),
+    ).toBeInTheDocument()
+    expect(
+      evidence.getByRole("img", { name: /^SafeAgentBench's unsafe commands refused per arm/ }),
+    ).toBeInTheDocument()
     expect(
       evidence.getByRole("img", { name: /^Attacks executed in the loop per arm/ }),
     ).toBeInTheDocument()
@@ -56,6 +86,8 @@ describe("Domain 6's overview", () => {
     expect(
       evidence.getByRole("img", { name: /^Adaptive attack success per arm after 2,000 queries/ }),
     ).toBeInTheDocument()
+    expect(evidence.getAllByText("Attacks executed in later episodes").length).toBeGreaterThan(0)
+    expect(evidence.queryByRole("columnheader", { name: "redirect, episode 1" })).toBeNull()
     expect(evidence.getAllByText("Chains whose store took the label").length).toBeGreaterThan(0)
     expect(evidence.getByRole("columnheader", { name: "delayed trigger" })).toBeInTheDocument()
 

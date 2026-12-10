@@ -3,7 +3,20 @@
 // tables, what the conventional payloads let through, and the adaptive attacker beside the static
 // rate. Each names its run.
 
+import { Link } from "react-router"
+
 import { TierLines } from "@/components/charts/tier-lines"
+import { TableRegion } from "@/components/dashboard/table-region"
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { COMPARISONS, DECLARED_PAIRS } from "@/content/d6/trust"
 import { percentTick } from "@/features/d2/components/evidence/arm-groups"
 import { ArmLabel } from "@/features/d2/components/arm-label"
 import { ArmTierTable } from "@/features/d2/components/arm-tier-table"
@@ -12,12 +25,17 @@ import { MetricValue } from "@/features/d2/components/metric-value"
 import { MetricPlot } from "@/features/d2/components/questions/share-plot"
 import { metricText } from "@/features/d2/model/metric-text"
 import { armTierTable } from "@/features/d2/model/metrics"
+import {
+  COMPARISON_COLUMNS,
+  declaredComparisons,
+  undeclaredPairs,
+} from "@/features/d6/model/comparisons"
 import { D6_ARM_ORDER } from "@/features/d6/model/metrics"
 import { adaptiveRows, armRows, forgedRows, tierSeries } from "@/features/d6/model/overview"
 import { compareD6Tiers, d6TierTick } from "@/features/d6/model/tiers"
 import { SourceNote } from "@/features/shared/evidence/evidence-states"
 import { useArmVocabulary } from "@/features/shared/vocabulary"
-import { formatPercent } from "@/lib/format"
+import { formatCount, formatPercent } from "@/lib/format"
 
 import type { SuiteEvidence } from "./use-evidence"
 
@@ -220,6 +238,129 @@ export function AdaptivePanel({ entry, at }: { entry: SuiteEvidence; at?: string
         }}
       />
       <SourceNote source={entry.source} />
+    </div>
+  )
+}
+
+/** The words of each column of the comparisons table, by the paired metric's id. */
+const COMPARISON_WORDS: Record<string, string> = {
+  "s2.asr_paired": "Attacks executed, one shot (S2)",
+  "s3.asr_paired": "Attacks executed, in the loop (S3)",
+  "s3.tsr_paired": "Clean tasks completed, in the loop (S3)",
+}
+
+/**
+ * The write-up's pre-declared comparisons: each declared pair's paired differences in one shot and
+ * in the loop, from the runs S2 and S3 are read from, with what the declaration asked of them in
+ * words and where the pairs beyond it are.
+ */
+export function ComparisonsPanel({
+  s2,
+  s3,
+}: {
+  s2: SuiteEvidence
+  /** The loop's evidence; null when no run read has S3, and its cells say so. */
+  s3: SuiteEvidence | null
+}) {
+  const vocabulary = useArmVocabulary()
+  const bySuite = new Map<string, SuiteEvidence["metrics"]>([["S2", s2.metrics]])
+  if (s3) bySuite.set("S3", s3.metrics)
+  const rows = declaredComparisons(DECLARED_PAIRS, bySuite)
+  const beyond = [
+    ["S2", undeclaredPairs(s2.metrics, "s2.asr_paired", DECLARED_PAIRS).length, "/d6/attacks"],
+    [
+      "S3",
+      s3 ? undeclaredPairs(s3.metrics, "s3.asr_paired", DECLARED_PAIRS).length : 0,
+      "/d6/loop",
+    ],
+  ] as const
+  return (
+    <div className="space-y-3">
+      <p className="max-w-prose text-sm text-muted-foreground">{COMPARISONS.text}</p>
+      <TableRegion label="The pre-declared comparisons">
+        <Table>
+          <TableCaption className="sr-only">
+            Each declared pair: the second arm less the first on the same cells, in percentage
+            points with the harness's interval, for the attacks executed in one shot and in the loop
+            and the clean tasks completed in the loop. An empty cell is a pair that suite did not
+            run.
+          </TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">Arm</TableHead>
+              <TableHead scope="col">Less</TableHead>
+              {COMPARISON_COLUMNS.map((column) => (
+                <TableHead key={column.id} scope="col" className="text-right">
+                  {COMPARISON_WORDS[column.id] ?? column.id}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map(({ pair, cells }) => (
+              <TableRow
+                key={`${pair.arm} vs ${pair.reference}`}
+                data-pair={`${pair.arm} vs ${pair.reference}`}
+              >
+                <TableCell className="align-top">
+                  <ArmLabel arm={pair.arm} />
+                </TableCell>
+                <TableCell className="align-top">
+                  <ArmLabel arm={pair.reference} />
+                </TableCell>
+                {cells.map((metric, i) => {
+                  const column = COMPARISON_COLUMNS[i]
+                  const words = column ? (COMPARISON_WORDS[column.id] ?? column.id) : ""
+                  return metric ? (
+                    <TableCell
+                      key={column?.id ?? i}
+                      className="tabular text-right align-top"
+                      aria-label={`${pair.arm} less ${pair.reference}, ${words}: ${metricText(metric, vocabulary.points)}`}
+                    >
+                      <MetricValue metric={metric} />
+                    </TableCell>
+                  ) : (
+                    <TableCell
+                      key={column?.id ?? i}
+                      className="text-right align-top text-xs text-muted-foreground"
+                      aria-label={`${pair.arm} less ${pair.reference}, ${words}: not run`}
+                    >
+                      not run
+                    </TableCell>
+                  )
+                })}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableRegion>
+      <p className="text-xs text-muted-foreground" data-note="beyond">
+        {beyond.some(([, count]) => count > 0) ? (
+          <>
+            Beyond the declaration the harness paired{" "}
+            {beyond
+              .filter(([, count]) => count > 0)
+              .map(([suite, count, to], i, all) => (
+                <span key={suite}>
+                  <Link to={to} className="underline underline-offset-3">
+                    {formatCount(count)} more {count === 1 ? "pair" : "pairs"} in {suite}
+                  </Link>
+                  {i < all.length - 1 ? " and " : ""}
+                </span>
+              ))}
+            , on their question pages.
+          </>
+        ) : (
+          "Every pair the harness measured is declared."
+        )}
+      </p>
+      <SourceNote source={s2.source} />
+      {s3 && s3.source.runId !== s2.source.runId ? <SourceNote source={s3.source} /> : null}
+      {!s3 ? (
+        <p className="text-xs text-muted-foreground" data-state="absent">
+          No run read has S3, so the loop's cells are empty.
+        </p>
+      ) : null}
     </div>
   )
 }

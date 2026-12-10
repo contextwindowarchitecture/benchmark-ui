@@ -315,6 +315,10 @@ describe("the content files", () => {
     expect(D6.compareArms("reminder+guard", "delimited")).toBeLessThan(0)
     expect([...D6.ARMS].sort((a, b) => D6.compareArms(a.id, b.id))).toEqual(D6.ARMS)
     expect(new Set(D6_QUESTIONS.map((words) => words.id)).size).toBe(D6_QUESTIONS.length)
+    for (const pair of D6_TRUST.DECLARED_PAIRS) {
+      expect(arms, pair.arm).toContain(pair.arm)
+      expect(arms, pair.reference).toContain(pair.reference)
+    }
     // Names, not values: suites, requirements.
     const identifiers = /\b(?:Domain |S|R-)\d+\b/g
     const words = [
@@ -331,6 +335,8 @@ describe("the content files", () => {
       D6_TRUST.QUESTION.question,
       D6_TRUST.QUESTION.heldEqual,
       D6_TRUST.CONCLUSION,
+      D6_TRUST.COMPARISONS.title,
+      D6_TRUST.COMPARISONS.text,
       ...D6_TRUST.SCOPE.doesNot,
       ...[
         ...D6_TRUST.KINDS_OF_CLAIM,
