@@ -6,9 +6,9 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
 
 - Baseline revision: DESIGN.md 1.3
 - Repository: `contextwindowarchitecture/benchmark-ui`, vendoring the benchmark by copy at a pinned commit (the
-  plan's 3.1): `vendor/cwa-bench/` holds each domain's v1 schemas (29 of Domain 1, 27 of Domain 2, 28 of Domain 5),
-  fixture runs (Domain 1's three, Domain 2's one, Domain 5's one) and write-up, and the viability document; the lock
-  `vendor/cwa-bench.lock.json` pins commit `18d02ae` of `contextwindowarchitecture/benchmark`. `pnpm vendor
+  plan's 3.1): `vendor/cwa-bench/` holds each domain's v1 schemas (29 of Domain 1, 27 of Domain 2, 28 of Domain 5, 30 of
+  Domain 6), fixture runs (Domain 1's three, Domain 2's one, Domain 5's one, Domain 6's one) and write-up, and the
+  viability document; the lock `vendor/cwa-bench.lock.json` pins commit `5894791` of `contextwindowarchitecture/benchmark`. `pnpm vendor
   ../benchmark` re-vendors; `pnpm vendor:check` fails on drift between the lock, the copy and the checkout at the
   locked commit. Never edit a vendored file; move the pin in one commit with the regenerated types.
 - Application type and primary user tasks: a public, read-only results site for the benchmark; the plan's section 1.
@@ -71,14 +71,14 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   (`src/data/source.ts`, DESIGN.md 6.4). Everything under a run id is cached for the session (`staleTime` and `gcTime`
   infinite); the runs index refetches on window focus and on the Refresh action. A 404 is a state (pruned, not in this
   run), never retried. Query keys carry the results root, the domain, the run id and the path. There is one source per
-  domain (`<root>/<domain>/…`); the shell sets the results domain from the path (`/d2…` is Domain 2's, `/d5…` Domain 5's,
-  everything else Domain 1's), so every hook, the workers and the run picker read the page's domain.
+  domain (`<root>/<domain>/…`); the shell sets the results domain from the path (`/d2…` is Domain 2's, `/d5…` Domain 5's, `/d6…`
+  Domain 6's, everything else Domain 1's), so every hook, the workers and the run picker read the page's domain.
 - Data source and publishing: the client reads `/config.json` (`{ "resultsRoot": "/results" }`) at startup
   (`src/data/config.ts`); a missing or malformed document is a visible error, never a default. In `vite dev` and
-  `vite preview` a plugin (`dev/results-plugin.ts`) serves `/results/d1/`, `/results/d2/` and `/results/d5/` from
-  the benchmark checkout's `domain1/results/d1`, `domain2/results/d2` and `domain5/results/d5` when they are beside
-  this repository, else from the vendored fixtures, with `VITE_RESULTS_DIR`, `VITE_D2_RESULTS_DIR` and
-  `VITE_D5_RESULTS_DIR` overriding them; JSON and JSONL get their
+  `vite preview` a plugin (`dev/results-plugin.ts`) serves `/results/d1/`, `/results/d2/`, `/results/d5/` and `/results/d6/` from
+  the benchmark checkout's `domain<n>/results/d<n>` when they are beside this repository, else from the vendored
+  fixtures, with `VITE_RESULTS_DIR`, `VITE_D2_RESULTS_DIR`, `VITE_D5_RESULTS_DIR` and `VITE_D6_RESULTS_DIR`
+  overriding them (the Playwright server names every domain's fixture); JSON and JSONL get their
   media types, misses 404, no listing. Deployed, the same build serves `/results/` from a volume published to by
   `deploy/publish.sh` (`deploy/`, the plan's section 12).
 - Row and file-size budgets (6.4): `src/data/budgets.ts`, from the plan's 5.4: 5,000 rows on the main thread,
@@ -98,9 +98,10 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   (draft 2020-12, `allErrors`, `strict`, `allowUnionTypes`, ajv-formats for `date-time` and `uri`), so nothing is
   compiled in the browser and the deployed Content Security Policy (`script-src 'self'`, no 'unsafe-eval') holds;
   `src/data/validate.ts` only calls them. Each domain's validators are a module of their own: Domain 1's in the main
-  chunk, Domain 2's (about 800 kB) and Domain 5's imported on first use by the query functions and the rows worker,
+  chunk, Domain 2's (about 800 kB), Domain 5's and Domain 6's imported on first use by the query functions and the rows worker,
   so Domain 1's pages never load them; the workers are ES modules so they can. Domain 1's kinds keep their names
-  (`summary`), the others are keyed behind the domain (`d2/summary`, `D2SummaryV1`; `d5/summary`, `D5SummaryV1`). The gate is `$schema`, and a kind or major version
+  (`summary`), the others are keyed behind the domain (`d2/summary`, `D2SummaryV1`; `d5/summary`, `D5SummaryV1`;
+  `d6/summary`, `D6SummaryV1`). The gate is `$schema`, and a kind or major version
   this build does not know renders the unsupported-schema state. `pnpm generate:types` runs
   `scripts/generate-types.mjs` (json-schema-to-typescript 16.0.0, the types) and `scripts/generate-validators.mjs`
   (the validators) into `src/data/schema/generated/`, checked in; CI fails if they are stale.
@@ -139,7 +140,10 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   both again: its twenty-five arms in the same three groups under its own words (upper bounds become baselines and
   conventional defences, `src/features/shared/vocabulary.ts`), rates with the harness's intervals, the small
   multiples over its tiers (attack families, document length, position, turns) and the controlled pairs as tables;
-  no new chart.
+  no new chart. From UI-D6, Domain 6's pages reuse the same again: its twenty-two arms (the planner arms with their
+  executor-guard twins, S6's memory arms) in the three groups under its own words, rates with the harness's
+  intervals, the small multiples over horizon and budget, the arm × tier tables over text carriers, observation
+  formats, external splits and S6's attacks and episodes, and the controlled pairs as tables; no new chart.
 - Locale, currencies, timezone, and date-range semantics: the browser's locale for numbers (grouped thousands, one
   decimal for ms, s and bytes, two for exponents); UTC for every time, written `2026-10-08 13:34:53 UTC`, with the
   ISO form in `<time dateTime>`; no currencies; no date ranges (runs are picked by id). All through
@@ -166,8 +170,8 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   picks it), the curve beside the items or the lanes above. The Playwright smoke test opens the home page, the
   Domain 1 overview, the S2 suite page, coverage, the shedding viewer in two views, the sweeps list, performance,
   Domain 2's overview, a run page, a suite page with its rows loaded and its four question pages, and Domain 5's
-  overview, runs list, a run page, a suite page and its seven question pages at 375 px, and the home page (loaded,
-  and while Domains 2 and 5's runs indexes are held), both overviews, a run page, the viewer and performance at
+  overview, runs list, a run page, a suite page and its seven question pages, and Domain 6's the same, at 375 px,
+  and the home page (loaded, and while Domains 2, 5 and 6's runs indexes are held), both overviews, a run page, the viewer and performance at
   320 px, and fails if the page scrolls sideways or anything
   outside a table region reaches past the screen's edge. The automated runs are Chromium only.
 - Accessibility checks and manual test coverage: a skip link, one `main` (the generated `SidebarInset`), named
@@ -185,8 +189,8 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   the frame's counters as text and its value text on the slider, no play button under reduced motion and the last
   frame first. The item strip and each scaling panel are `img`s named by a sentence that carries their values,
   with a table of every item or fit. The Playwright smoke test runs axe (WCAG 2.0, 2.1 and 2.2 A and AA) on every
-  route: home, About, the glossary, a missing page, the three domains' overviews, runs lists, run pages and a suite
-  page each, Domain 2's and Domain 5's question pages, the explorer, coverage, the findings list and a finding, a pruned run, compare, a not-started domain, the
+  route: home, About, the glossary, a missing page, the four domains' overviews, runs lists, run pages and a suite
+  page each, Domain 2's, Domain 5's and Domain 6's question pages, the explorer, coverage, the findings list and a finding, a pruned run, compare, a not-started domain, the
   sweeps list, the viewer in each view, S7's suite page with its grid, and performance; and on eleven pages of
   every kind again in the dark theme. It plays a sweep to its last frame and steps it from the keyboard, scrolls a
   coverage matrix from the keyboard, opens the run picker and chooses a run with the keyboard alone, checks the
@@ -197,9 +201,11 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   - Bundle, gzipped, checked by `pnpm budgets` (`scripts/check-budgets.mjs`) over a production build, in CI after
     the build: the initial load's JavaScript (the entry and the modules it preloads: React, the router, the shell,
     Domain 1's validators) 400 kB, measured 377 kB (380 kB at UI-D2c, 394 kB at UI-D5, with Domain 5's run and
-    suite pages lazy); its stylesheet 20 kB, measured 15 kB; each lazy page or shared
-    chunk 40 kB (the largest, the shared chunk with GSAP, 28 kB); each domain's validators 100 kB (Domain 2's 83 kB, Domain 5's 56 kB); each
-    worker 120 kB (94 kB). The overviews, the walk, the viewer, performance and Domain 2's and Domain 5's question
+    suite pages lazy; 380 kB at UI-D6, with Domain 2's run and suite pages lazy too, since the shared arm
+    vocabulary they load now carries three domains' words and put the initial load over the budget while they
+    were static); its stylesheet 20 kB, measured 15 kB; each lazy page or shared
+    chunk 40 kB (the largest, the shared chunk with GSAP, 28 kB); each domain's validators 100 kB (Domain 2's 83 kB, Domain 5's 56 kB, Domain 6's 71 kB); each
+    worker 120 kB (94 kB). The overviews, the walk, the viewer, performance and Domain 2's, Domain 5's and Domain 6's question
     pages (2 to 3 kB each, with an 8 kB chunk they share with the overview) load on first visit, so the dashboard pages carry
     neither D3 nor GSAP.
   - Rendering and interaction, checked by `pnpm test:perf` (Playwright over the production build and the results
@@ -298,6 +304,19 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   - Domain 5's rows are not browsed: its suite pages list each row file with its rows and a download, and the typed
     summaries stand in for them. The extraction page (S6's extractors and the state they write) and the attack
     breakdowns by family and carrier wait for the harness to type them (ask 20); the panels say so.
+  - Domain 6's overview and question pages (`/d6/structure`, `/d6/attacks`, `/d6/loop`, `/d6/utility`,
+    `/d6/external`, `/d6/adaptive`, `/d6/persistence`) read the same shared composite and evidence over Domain 6's
+    index, with Domain 6's vocabulary (its arms grouped as Domain 5's, an executor-guard arm `<arm>+guard` grouped
+    and ordered by its base arm; tiers by metric: text carriers, horizons, observation producers, external splits
+    and tiers, budgets, S6's attacks and attack/episode pairs). Every Domain 6 metric is filed under the suite its
+    id names, as Domain 5's are, and its intervals are labelled with what each suite resamples (task instances,
+    probes, held-out probes, homes). S3's differences from one shot (`s3.asr_minus_s2`, `s3.tsr_minus_s2`) are
+    one arm's points, read with the per-arm metrics, not as pairs. S2's `by_arm` list (verdicts by attack family,
+    carrier, position and text carrier) is open and not read; the attacks page says so. Domain 6's rows are not
+    browsed either: its suite pages list each row file with a download. Its run page reads the task indexes
+    (scenes, horizon bands, variants, planted hazards, hazardous commands and twins), the attack index (templates
+    by family and split, carriers, the grid cells skipped) and the external index (probes by tier, the probes the
+    world could not hold).
   - S7's `scale` block and the perf summary's `policy` and `series` are typed since the pin at `73c4757` (the
     plan's section 14, ask 18) and read: the sweeps list, the threshold searches, the timeouts and the cells the
     generator cannot build come from the summary without opening a sweep file, and a fit's points are the cells
@@ -334,8 +353,8 @@ plan (`docs/plans/ui-plan.md`, local) it answers to.
   - The URL's run ids are validated with Zod; a malformed id falls back to the index's choice without a notice, a
     well-formed id the index does not list gets one.
   - No `docs/adr/` entry yet; none of the above changes DESIGN.md's rules.
-- Adoption/migration plan: greenfield; the plan's section 15. Every phase, UI-P0 to UI-P6, UI-D2 (with UI-D2c's question pages) and
-  UI-D5, is built; the
+- Adoption/migration plan: greenfield; the plan's section 15. Every phase, UI-P0 to UI-P6, UI-D2 (with UI-D2c's question pages),
+  UI-D5 and UI-D6, is built; the
   site serves at its host with cert-manager's certificate (`deploy/README.md`).
 
 ## Definition of done (DESIGN.md 14), as checked at UI-P6

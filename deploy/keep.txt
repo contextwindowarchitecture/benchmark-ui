@@ -10,3 +10,5 @@
 20261012T042632Z-4a0ea5d
 # Domain 5's write-up (docs/domain5.md): the recorded run of 2026-10-13.
 20261013T224806Z-5fc59ba
+# Domain 6's write-up (docs/domain6.md): the recorded run of 2026-12-08.
+20261208T222448Z-87fec76
