@@ -21,7 +21,7 @@ resources:
 
 images:
   - name: quay.io/contextwindowarchitecture/benchmark-ui
-    newTag: e3f9609a550d # the 12-character git SHA of the commit the image was built from
+    newTag: 92af627085e9 # the 12-character git SHA of the commit the image was built from
 
 replicas:
   - name: benchmark-ui
