@@ -156,7 +156,7 @@ function DomainCards({ index }: { index: RunsIndexV1 }) {
         <li
           key={domain.id}
           className={
-            domain.id === "d1" || domain.id === "d2" || domain.id === "d5"
+            domain.id === "d1" || domain.id === "d2" || domain.id === "d5" || domain.id === "d6"
               ? "md:col-span-2"
               : undefined
           }
@@ -166,7 +166,7 @@ function DomainCards({ index }: { index: RunsIndexV1 }) {
             headline={
               domain.id === "d1" ? (
                 <Domain1Headline composite={composite} />
-              ) : domain.id === "d2" || domain.id === "d5" ? (
+              ) : domain.id === "d2" || domain.id === "d5" || domain.id === "d6" ? (
                 // The home page is no domain's: this card reads that domain's results.
                 <ResultsDomainContext.Provider value={domain.id}>
                   <LatestRunHeadline domain={domain.id} />
@@ -260,7 +260,7 @@ function Domain1Headline({ composite }: { composite: Composite }) {
 }
 
 /** A domain's latest run from its own index: its status and how many suites pass. */
-function LatestRunHeadline({ domain }: { domain: "d2" | "d5" }) {
+function LatestRunHeadline({ domain }: { domain: "d2" | "d5" | "d6" }) {
   const { base, label } = DOMAIN_PAGES[domain]
   const index = useDomainRunsIndex(domain)
   const latest = index.data?.ok ? resolveAlias(index.data.document, "latest") : undefined

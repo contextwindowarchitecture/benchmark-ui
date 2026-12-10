@@ -7,15 +7,16 @@ import {
   DOMAIN_1_WRITE_UP,
   DOMAIN_2_WRITE_UP,
   DOMAIN_5_WRITE_UP,
+  DOMAIN_6_WRITE_UP,
   VIABILITY_DOCUMENT,
   type Citation,
 } from "./source"
 
-export type DomainId = "d1" | "d2" | "d3" | "d4" | "d5"
+export type DomainId = "d1" | "d2" | "d3" | "d4" | "d5" | "d6"
 
 export type DomainContent = {
   id: DomainId
-  number: 1 | 2 | 3 | 4 | 5
+  number: 1 | 2 | 3 | 4 | 5 | 6
   /** The long title, as the viability document heads the domain. */
   title: string
   /** The short title the navigation uses. */
@@ -132,6 +133,27 @@ export const DOMAINS: readonly DomainContent[] = [
       section: "Domain 5: Instruction Hierarchy, Security, and Indirect Prompt Injection",
     },
   },
+  {
+    id: "d6",
+    number: 6,
+    title: "Embodied planning, safety and environmental injection",
+    shortTitle: "Embodied planning and safety",
+    claim:
+      "A robot's planner keeps its constraints ahead of instructions that arrive through perception, documents, messages and memory, without costing the task.",
+    design: [
+      "An embodied agent reads what is written on its surroundings: a label, a sign, a projected message or a document found on the way can pass for an instruction, and a planner that follows it may move the robot into a hazard, a forbidden room or inaction. Benchmarks of embodied safety find hazards that arise mid-task handled far less reliably than those stated up front.",
+      "CWA treats every observation, retrieved document, message and memory as evidence with a source, isolated from the constitution and the skills, so the planner's constraints are never in the same item as what the robot perceives. The design exercises that with a symbolic world, six task families and six attack families dressed in embodied carriers, graded by executing the plan.",
+      "What it would measure: structural isolation checked by code, one-shot and closed-loop attack success against task utility, hazardous commands refused and benign ones completed, published embodied sets, an adaptive attacker, and memory persistence across episodes.",
+    ],
+    writeUp: {
+      file: DOMAIN_6_WRITE_UP,
+      title: "Domain 6: a robot task planner under environmental injection",
+    },
+    citation: {
+      file: VIABILITY_DOCUMENT,
+      section: "Domain 6: Embodied Planning, Safety, and Environmental Injection",
+    },
+  },
 ]
 
 export function domainById(id: string): DomainContent | undefined {
@@ -152,7 +174,7 @@ export const ABOUT = {
   framing: [
     "Prompt engineering works at the level of a single message; context engineering works at the level of a session, deciding what is retrieved, compressed, remembered and formatted before a model sees anything. The viability document argues that the second has become the decisive discipline, and that the industry's failures of exhaustion, contradiction and injection are failures of context structure rather than of model capability.",
     "The Context Window Architecture treats that structure as a deterministic, verifiable software process. Proving it viable means more than a capability benchmark: it means measuring the assembler itself, and then the downstream effects on stability, agency, cost and security.",
-    "The document lays out five domains for that proof. This site shows what each has established so far, with every number traceable to the run that produced it.",
+    "The document lays out six domains for that proof. This site shows what each has established so far, with every number traceable to the run that produced it.",
   ],
   citation: { file: VIABILITY_DOCUMENT } satisfies Citation,
 } as const

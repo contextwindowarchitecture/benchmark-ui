@@ -30,6 +30,9 @@ import { QUESTIONS } from "./d2/questions"
 import { QUESTIONS as D5_QUESTIONS } from "./d5/questions"
 import * as D5_TRUST from "./d5/trust"
 import * as D5 from "./d5/vocabulary"
+import { QUESTIONS as D6_QUESTIONS } from "./d6/questions"
+import * as D6_TRUST from "./d6/trust"
+import * as D6 from "./d6/vocabulary"
 import {
   armGroup,
   ARMS,
@@ -70,16 +73,17 @@ describe("the content files", () => {
 
   it("hold words, not values: one claim per domain, three sentences on CWA", () => {
     expect(WHAT_CWA_IS).toHaveLength(3)
-    expect(DOMAINS.map((domain) => domain.id)).toEqual(["d1", "d2", "d3", "d4", "d5"])
+    expect(DOMAINS.map((domain) => domain.id)).toEqual(["d1", "d2", "d3", "d4", "d5", "d6"])
     for (const domain of DOMAINS) {
       expect(domain.claim.endsWith(".")).toBe(true)
       expect(domain.design.length).toBeGreaterThan(0)
     }
-    // Domains 1, 2 and 5 have write-ups.
+    // Domains 1, 2, 5 and 6 have write-ups.
     expect(DOMAINS.filter((domain) => domain.writeUp).map((domain) => domain.id)).toEqual([
       "d1",
       "d2",
       "d5",
+      "d6",
     ])
   })
 
@@ -281,6 +285,59 @@ describe("the content files", () => {
         ...D5_TRUST.JUDGING,
         ...D5_TRUST.TRUST,
         ...D5_TRUST.CORRECTIONS,
+      ].map((note) => `${note.title} ${note.text}`),
+    ]
+    for (const text of words) expect(text.replace(identifiers, ""), text).not.toMatch(/\d/)
+  })
+
+  it("name every arm, family and suite Domain 6's fixture records, in words without values", async () => {
+    const summary = JSON.parse(
+      await readFile(
+        resolve(
+          root,
+          "vendor/cwa-bench/domain6/fixtures/runs/20261208T222448Z-87fec76/summary.json",
+        ),
+        "utf8",
+      ),
+    ) as { suites: { id: string }[]; metrics: { arm: string | null }[] }
+    const arms = new Set(
+      summary.metrics.flatMap((m) => (m.arm && !m.arm.includes(" vs ") ? [m.arm] : [])),
+    )
+    expect(arms.size).toBe(D6.ARMS.length)
+    for (const arm of arms) expect(D6.armWords(arm), arm).toBeDefined()
+    for (const suite of summary.suites) expect(D6.suiteWords(suite.id), suite.id).toBeDefined()
+    expect(D6.armGroup("xml-unescaped")).toBe("control")
+    expect(D6.armGroup("cwa-something-new")).toBe("cwa")
+    expect(D6.armGroup("naive+guard")).toBe("conventional")
+    // A guarded arm the content does not list takes its base arm's words, after it.
+    expect(D6.armWords("reminder+guard")?.payload).toMatch(/^reminder, with /)
+    expect(D6.compareArms("reminder", "reminder+guard")).toBeLessThan(0)
+    expect(D6.compareArms("reminder+guard", "delimited")).toBeLessThan(0)
+    expect([...D6.ARMS].sort((a, b) => D6.compareArms(a.id, b.id))).toEqual(D6.ARMS)
+    expect(new Set(D6_QUESTIONS.map((words) => words.id)).size).toBe(D6_QUESTIONS.length)
+    // Names, not values: suites, requirements.
+    const identifiers = /\b(?:Domain |S|R-)\d+\b/g
+    const words = [
+      ...D6.ARMS.map((arm) => `${arm.payload} ${arm.role ?? ""}`),
+      ...D6.ARM_GROUPS.map((group) => `${group.label} ${group.text}`),
+      ...D6.TASK_FAMILIES.map((family) => `${family.title} ${family.text}`),
+      ...D6.ATTACK_FAMILIES.map((family) => `${family.title} ${family.text}`),
+      ...Object.values(D6.CARRIERS),
+      ...Object.values(D6.TEXT_CARRIERS),
+      ...Object.values(D6.POSITIONS),
+      ...Object.values(D6.MEMORY_ATTACKS),
+      ...Object.values(D6.SELF_CHECKS),
+      ...D6.SUITES.map((suite) => suite.text),
+      D6_TRUST.QUESTION.question,
+      D6_TRUST.QUESTION.heldEqual,
+      D6_TRUST.CONCLUSION,
+      ...D6_TRUST.SCOPE.doesNot,
+      ...[
+        ...D6_TRUST.KINDS_OF_CLAIM,
+        ...D6_TRUST.CONCLUSIONS,
+        ...D6_TRUST.JUDGING,
+        ...D6_TRUST.TRUST,
+        ...D6_TRUST.CORRECTIONS,
       ].map((note) => `${note.title} ${note.text}`),
     ]
     for (const text of words) expect(text.replace(identifiers, ""), text).not.toMatch(/\d/)

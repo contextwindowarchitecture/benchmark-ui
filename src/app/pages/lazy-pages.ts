@@ -118,3 +118,61 @@ export const D5SuitePage = lazy(() =>
     default: module.D5SuitePage,
   })),
 )
+
+export const D6OverviewPage = lazy(() =>
+  import("@/features/d6/components/overview/overview-page").then((module) => ({
+    default: module.D6OverviewPage,
+  })),
+)
+
+export const D6StructurePage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.StructurePage,
+  })),
+)
+
+export const D6AttacksPage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.AttacksPage,
+  })),
+)
+
+export const D6LoopPage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.LoopPage,
+  })),
+)
+
+export const D6UtilityPage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.UtilityPage,
+  })),
+)
+
+export const D6ExternalPage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.ExternalPage,
+  })),
+)
+
+export const D6AdaptivePage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.AdaptivePage,
+  })),
+)
+
+export const D6PersistencePage = lazy(() =>
+  import("@/features/d6/components/questions/pages").then((module) => ({
+    default: module.PersistencePage,
+  })),
+)
+
+export const D6RunPage = lazy(() =>
+  import("@/features/d6/components/run-page").then((module) => ({ default: module.D6RunPage })),
+)
+
+export const D6SuitePage = lazy(() =>
+  import("@/features/d6/components/suite-page").then((module) => ({
+    default: module.D6SuitePage,
+  })),
+)

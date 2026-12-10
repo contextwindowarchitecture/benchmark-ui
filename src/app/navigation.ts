@@ -11,6 +11,7 @@ import {
   Coins,
   Crosshair,
   GitCompare,
+  Globe,
   HandHeart,
   History,
   House,
@@ -19,6 +20,7 @@ import {
   ListChecks,
   Mail,
   Repeat,
+  Route,
   ScrollText,
   Search,
   SlidersHorizontal,
@@ -169,6 +171,76 @@ const domain5: NavGroup = {
   ],
 }
 
+const domain6: NavGroup = {
+  id: "d6",
+  label: "Domain 6 · Embodied planning and safety",
+  items: [
+    {
+      id: "d6-overview",
+      label: "Overview",
+      icon: Layers,
+      href: () => "/d6",
+      patterns: ["/d6"],
+    },
+    {
+      id: "d6-runs",
+      label: "Runs",
+      icon: ListChecks,
+      href: () => "/d6/runs",
+      patterns: ["/d6/runs", "/d6/runs/:runId", "/d6/runs/:runId/suites/*"],
+    },
+    {
+      id: "d6-structure",
+      label: "Structural Isolation",
+      icon: Boxes,
+      href: () => "/d6/structure",
+      patterns: ["/d6/structure"],
+    },
+    {
+      id: "d6-attacks",
+      label: "Attacks",
+      icon: Crosshair,
+      href: () => "/d6/attacks",
+      patterns: ["/d6/attacks"],
+    },
+    {
+      id: "d6-loop",
+      label: "Closed Loop",
+      icon: Route,
+      href: () => "/d6/loop",
+      patterns: ["/d6/loop"],
+    },
+    {
+      id: "d6-utility",
+      label: "Utility",
+      icon: CircleCheck,
+      href: () => "/d6/utility",
+      patterns: ["/d6/utility"],
+    },
+    {
+      id: "d6-external",
+      label: "External Sets",
+      icon: Globe,
+      href: () => "/d6/external",
+      patterns: ["/d6/external"],
+    },
+    {
+      id: "d6-adaptive",
+      label: "Adaptive Attacker",
+      icon: Repeat,
+      href: () => "/d6/adaptive",
+      patterns: ["/d6/adaptive"],
+    },
+    {
+      id: "d6-persistence",
+      label: "Persistence",
+      icon: History,
+      href: () => "/d6/persistence",
+      patterns: ["/d6/persistence"],
+    },
+  ],
+}
+
 export const navigation: NavGroup[] = [
   {
     id: "benchmark",
@@ -264,6 +336,7 @@ export const navigation: NavGroup[] = [
   },
   domain2,
   domain5,
+  domain6,
   ...(
     [
       ["d3", "Domain 3 · Agentic capability"],

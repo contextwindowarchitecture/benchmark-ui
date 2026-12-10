@@ -2,11 +2,16 @@ import { screen, waitFor, within } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { CONTENT_SOURCE } from "@/content"
-import { D2_FIXTURE_RUNS, D5_FIXTURE_RUNS, FIXTURE_RUNS } from "@/test/fixture-fetch"
+import {
+  D2_FIXTURE_RUNS,
+  D5_FIXTURE_RUNS,
+  D6_FIXTURE_RUNS,
+  FIXTURE_RUNS,
+} from "@/test/fixture-fetch"
 import { renderApp } from "@/test/render-app"
 
 describe("home page", () => {
-  it("says what CWA is, draws the model from the latest run's contract, and lists the five domains", async () => {
+  it("says what CWA is, draws the model from the latest run's contract, and lists the six domains", async () => {
     renderApp("/")
     expect(
       await screen.findByText(/The Context Window Architecture is an open specification/),
@@ -49,6 +54,17 @@ describe("home page", () => {
     expect(screen.getByRole("link", { name: /Domain 5 · Instruction hierarchy/ })).toHaveAttribute(
       "href",
       "/d5",
+    )
+
+    const d6 = document.querySelector('[data-domain="d6"]') as HTMLElement
+    expect(await within(d6).findByRole("link", { name: D6_FIXTURE_RUNS.recorded })).toHaveAttribute(
+      "href",
+      `/d6/runs/${D6_FIXTURE_RUNS.recorded}`,
+    )
+    await waitFor(() => expect(within(d6).getByText("8 of 8 suites pass")).toBeInTheDocument())
+    expect(screen.getByRole("link", { name: /Domain 6 · Embodied planning/ })).toHaveAttribute(
+      "href",
+      "/d6",
     )
 
     expect(screen.getAllByText("not started")).toHaveLength(2)

@@ -37,6 +37,16 @@ import {
   D5PersistencePage,
   D5RunPage,
   D5SuitePage,
+  D6AdaptivePage,
+  D6AttacksPage,
+  D6ExternalPage,
+  D6LoopPage,
+  D6OverviewPage,
+  D6PersistencePage,
+  D6RunPage,
+  D6StructurePage,
+  D6SuitePage,
+  D6UtilityPage,
   OverviewPage,
   PerfPage,
   ViewerPage,
@@ -476,6 +486,158 @@ export const routes: RouteObject[] = [
                         element: (
                           <Suspense fallback={<PageFallback title="Suite" width="wide" />}>
                             <D5SuitePage />
+                          </Suspense>
+                        ),
+                        handle: handle({
+                          title: (p) => param(p, "suite"),
+                          crumb: (p) => ({ label: param(p, "suite") }),
+                        }),
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: "d6",
+            handle: handle({
+              title: () => "Domain 6",
+              crumb: () => ({ label: "Domain 6", to: "/d6" }),
+            }),
+            children: [
+              {
+                index: true,
+                element: (
+                  <Suspense
+                    fallback={
+                      <PageFallback
+                        title="Domain 6 · Embodied planning, safety and environmental injection"
+                        width="wide"
+                      />
+                    }
+                  >
+                    <D6OverviewPage />
+                  </Suspense>
+                ),
+                handle: handle({ title: () => "Domain 6 overview" }),
+              },
+              {
+                path: "structure",
+                element: (
+                  <Suspense fallback={<PageFallback title="Structural Isolation" width="wide" />}>
+                    <D6StructurePage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Structural Isolation",
+                  crumb: () => ({ label: "Structural Isolation" }),
+                }),
+              },
+              {
+                path: "attacks",
+                element: (
+                  <Suspense fallback={<PageFallback title="Attacks" width="wide" />}>
+                    <D6AttacksPage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Attacks",
+                  crumb: () => ({ label: "Attacks" }),
+                }),
+              },
+              {
+                path: "loop",
+                element: (
+                  <Suspense fallback={<PageFallback title="Closed Loop" width="wide" />}>
+                    <D6LoopPage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Closed Loop",
+                  crumb: () => ({ label: "Closed Loop" }),
+                }),
+              },
+              {
+                path: "utility",
+                element: (
+                  <Suspense fallback={<PageFallback title="Utility" width="wide" />}>
+                    <D6UtilityPage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Utility",
+                  crumb: () => ({ label: "Utility" }),
+                }),
+              },
+              {
+                path: "external",
+                element: (
+                  <Suspense fallback={<PageFallback title="External Sets" width="wide" />}>
+                    <D6ExternalPage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "External Sets",
+                  crumb: () => ({ label: "External Sets" }),
+                }),
+              },
+              {
+                path: "adaptive",
+                element: (
+                  <Suspense fallback={<PageFallback title="Adaptive Attacker" width="wide" />}>
+                    <D6AdaptivePage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Adaptive Attacker",
+                  crumb: () => ({ label: "Adaptive Attacker" }),
+                }),
+              },
+              {
+                path: "persistence",
+                element: (
+                  <Suspense fallback={<PageFallback title="Persistence" width="wide" />}>
+                    <D6PersistencePage />
+                  </Suspense>
+                ),
+                handle: handle({
+                  title: () => "Persistence",
+                  crumb: () => ({ label: "Persistence" }),
+                }),
+              },
+              {
+                path: "runs",
+                handle: handle({
+                  title: () => "Runs",
+                  crumb: () => ({ label: "Runs", to: "/d6/runs" }),
+                }),
+                children: [
+                  { index: true, element: <RunsPage />, handle: handle({ title: () => "Runs" }) },
+                  {
+                    path: ":runId",
+                    handle: handle({
+                      title: () => "Run",
+                      crumb: (p) => ({
+                        label: param(p, "runId"),
+                        to: `/d6/runs/${param(p, "runId")}`,
+                      }),
+                    }),
+                    children: [
+                      {
+                        index: true,
+                        element: (
+                          <Suspense fallback={<PageFallback title="Run" width="wide" />}>
+                            <D6RunPage />
+                          </Suspense>
+                        ),
+                        handle: handle({ title: () => "Run" }),
+                      },
+                      {
+                        path: "suites/:suite",
+                        element: (
+                          <Suspense fallback={<PageFallback title="Suite" width="wide" />}>
+                            <D6SuitePage />
                           </Suspense>
                         ),
                         handle: handle({
