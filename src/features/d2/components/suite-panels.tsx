@@ -86,11 +86,14 @@ const SELF_CHECK_WORDS: Record<string, string> = {
   compliance: "Replies judged right against the IP rules",
 }
 
-/** S0's typed tallies: passed of total per check. */
+/** S0's typed tallies: passed of total per check, each named by the domain's words. */
 export function SelfCheckPanel({
   block,
+  words = SELF_CHECK_WORDS,
 }: {
   block: Partial<Record<string, { passed: number; total: number }>>
+  /** The domain's words for its checks, by key; Domains 2 and 5 share the default. */
+  words?: Record<string, string>
 }) {
   const entries = Object.entries(block).flatMap(([check, tally]) =>
     tally ? [{ check, ...tally }] : [],
@@ -112,7 +115,7 @@ export function SelfCheckPanel({
           {entries.map((entry) => (
             <TableRow key={entry.check} data-check={entry.check}>
               <TableCell>
-                <div>{SELF_CHECK_WORDS[entry.check] ?? entry.check}</div>
+                <div>{words[entry.check] ?? entry.check}</div>
                 <div className="font-mono text-xs text-muted-foreground">{entry.check}</div>
               </TableCell>
               <TableCell className="tabular text-right">

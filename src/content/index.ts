@@ -20,6 +20,7 @@ export {
   DOMAIN_1_WRITE_UP,
   DOMAIN_2_WRITE_UP,
   DOMAIN_5_WRITE_UP,
+  DOMAIN_6_WRITE_UP,
   sourceUrl,
   VIABILITY_DOCUMENT,
 } from "./source"

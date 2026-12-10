@@ -14,7 +14,7 @@ import type { RunsIndexV1 } from "@/features/d1/model/runs"
 import { composite, type Composite } from "@/features/shared/model/composite"
 
 /** The domains whose pages read evidence through the composite. */
-export type EvidenceDomain = "d2" | "d5"
+export type EvidenceDomain = "d2" | "d5" | "d6"
 
 export type SummaryOf<D extends EvidenceDomain> = DocumentByKind[KindIn<D, "summary">]
 export type SuiteSummaryOf<D extends EvidenceDomain> = DocumentByKind[KindIn<D, "suite-summary">]
