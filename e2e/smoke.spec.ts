@@ -360,7 +360,13 @@ test("Domain 6's overview, runs and run page render accessibly and fit a phone",
     ["/d6/runs", () => expect(page.getByRole("link", { name: D6_RECORDED })).toBeVisible()],
     [
       `/d6/runs/${D6_RECORDED}`,
-      () => expect(page.getByRole("region", { name: "Tasks table" })).toBeVisible(),
+      async () => {
+        // The metrics are one disclosure per suite, closed; the largest is opened so its table is checked.
+        await expect(page.getByRole("region", { name: "Tasks table" })).toBeVisible()
+        await expect(page.getByRole("region", { name: /metrics table$/ })).toHaveCount(0)
+        await page.getByRole("button", { name: /^S2 / }).click()
+        await expect(page.getByRole("region", { name: "S2 metrics table" })).toBeVisible()
+      },
     ],
   ]
   for (const [path, ready] of pages) {
